@@ -43,7 +43,7 @@ export function EpisodeStill({
         <span
           key={i}
           className="flex-1 rounded-t-[1px] bg-ink-edge-strong"
-          style={{ height: `${Math.max(3, value * 55)}%` }}
+          style={{ height: `${Math.max(3, value * 55).toFixed(2)}%` }}
         />
       ))}
     </div>

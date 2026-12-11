@@ -48,12 +48,22 @@ export function Waveform({
                 isPlayed ? "bg-signal" : "bg-ink-edge-strong"
               }`}
               style={{
-                height: `${Math.max(2, value * 100)}%`,
+                /**
+                 * Fixed precision, and animation as longhands rather than the
+                 * shorthand. Both are hydration correctness, not style: the
+                 * server serialises a raw float and the `animation` shorthand
+                 * differently from how the browser reflects them back, so
+                 * either one on its own makes React report a mismatch.
+                 */
+                height: `${Math.max(2, value * 100).toFixed(2)}%`,
                 ...(animate
                   ? {
-                      animation: `draw-bar 0.5s var(--ease-out-soft) both`,
+                      animationName: "draw-bar",
+                      animationDuration: "0.5s",
+                      animationTimingFunction: "var(--ease-out-soft)",
+                      animationFillMode: "both",
                       // Sweep left to right rather than all at once.
-                      animationDelay: `${0.25 + i * 0.006}s`,
+                      animationDelay: `${(0.25 + i * 0.006).toFixed(3)}s`,
                     }
                   : null),
               }}
@@ -68,7 +78,9 @@ export function Waveform({
             <span
               key={i}
               className="absolute top-0 h-2 w-px bg-cassette/60"
-              style={{ left: `${Math.min(100, Math.max(0, at * 100))}%` }}
+              style={{
+                left: `${Math.min(100, Math.max(0, at * 100)).toFixed(3)}%`,
+              }}
             />
           ))}
         </div>
