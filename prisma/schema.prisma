@@ -107,3 +107,38 @@ model SyncRun {
 
   @@index([startedAt(sort: Desc)])
 }
+
+enum SuggestionStatus {
+  NEW
+  REVIEWING
+  CONTACTED
+  BOOKED
+  DECLINED
+}
+
+/// Someone a listener thinks should be on the show. Holds a third party's
+/// contact details, so it is never exposed through a public read path.
+model GuestSuggestion {
+  id String @id @default(cuid())
+
+  firstName String
+  lastName  String
+
+  /// At least one way to reach them is required; which one is up to the sender.
+  email       String?
+  phone       String?
+  linkedin    String?
+  otherSocial String?
+
+  /// Why this person. The field the whole form exists for.
+  about String
+
+  status SuggestionStatus @default(NEW)
+  /// Private working notes, written in the admin.
+  notes  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt(sort: Desc)])
+}

@@ -8,6 +8,7 @@ import { latestSyncRun } from "@/lib/sync";
 import { signOutAction } from "./actions";
 import { AdminSyncButton } from "@/components/admin-sync-button";
 import { AdminEpisodeForm } from "@/components/admin-episode-form";
+import { AdminSuggestionRow } from "@/components/admin-suggestion-row";
 import { formatDate, formatDuration, formatEpisodeNumber } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -38,7 +39,8 @@ export default async function AdminPage() {
 
   if (!(await isSignedIn())) redirect("/admin/login");
 
-  const [episodes, lastRun, counts, subscribers] = await Promise.all([
+  const [episodes, lastRun, counts, subscribers, suggestions, newSuggestions] =
+    await Promise.all([
     db.episode.findMany({
       orderBy: { publishedAt: "desc" },
       take: 30,
@@ -59,7 +61,12 @@ export default async function AdminPage() {
     latestSyncRun(),
     db.episode.groupBy({ by: ["status"], _count: { _all: true } }),
     db.subscriber.count(),
-  ]);
+      db.guestSuggestion.findMany({
+        orderBy: [{ status: "asc" }, { createdAt: "desc" }],
+        take: 50,
+      }),
+      db.guestSuggestion.count({ where: { status: "NEW" } }),
+    ]);
 
   const countFor = (status: string) =>
     counts.find((c) => c.status === status)?._count._all ?? 0;
@@ -81,12 +88,13 @@ export default async function AdminPage() {
         </form>
       </div>
 
-      <dl className="mt-10 grid gap-px border border-ink-edge bg-ink-edge sm:grid-cols-4">
+      <dl className="mt-10 grid gap-px border border-ink-edge bg-ink-edge sm:grid-cols-5">
         {[
           { label: "Published", value: countFor("PUBLISHED") },
           { label: "Draft", value: countFor("DRAFT") },
           { label: "Hidden", value: countFor("HIDDEN") },
           { label: "Subscribers", value: subscribers },
+          { label: "New suggestions", value: newSuggestions },
         ].map((stat) => (
           <div key={stat.label} className="bg-ink p-6">
             <dt className="label text-dust-deep">{stat.label}</dt>
@@ -125,6 +133,94 @@ export default async function AdminPage() {
               ` · ${lastRun.added} added, ${lastRun.updated} updated`}
             {lastRun.error && ` · ${lastRun.error}`}
           </p>
+        )}
+      </section>
+
+      <section className="mt-14">
+        <h2 className="font-display text-2xl">Guest suggestions</h2>
+        <p className="mt-2 text-sm text-dust">
+          Sent from /suggest-a-guest. These hold other people&apos;s contact
+          details — treat them accordingly.
+        </p>
+
+        {suggestions.length === 0 ? (
+          <p className="mt-8 text-dust">Nothing suggested yet.</p>
+        ) : (
+          <ul className="mt-8 space-y-px">
+            {suggestions.map((s) => (
+              <li key={s.id} className="border border-ink-edge bg-ink-raised">
+                <details className="group">
+                  <summary className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-2 p-5 hover:bg-ink">
+                    <span className="min-w-0 flex-1 truncate font-display text-lg">
+                      {s.firstName} {s.lastName}
+                    </span>
+                    <span
+                      className={`label shrink-0 ${
+                        s.status === "NEW"
+                          ? "text-signal"
+                          : s.status === "DECLINED"
+                            ? "text-dust-deep"
+                            : "text-cassette"
+                      }`}
+                    >
+                      {s.status.toLowerCase()}
+                    </span>
+                    <span className="timecode shrink-0 text-xs text-dust-deep">
+                      {formatDate(s.createdAt)}
+                    </span>
+                    <span
+                      className="shrink-0 text-dust transition-transform group-open:rotate-45"
+                      aria-hidden="true"
+                    >
+                      +
+                    </span>
+                  </summary>
+
+                  <div className="space-y-6 border-t border-ink-edge p-5">
+                    <dl className="grid gap-4 sm:grid-cols-2">
+                      {[
+                        { label: "Email", value: s.email, href: s.email ? `mailto:${s.email}` : null },
+                        { label: "Phone", value: s.phone, href: s.phone ? `tel:${s.phone}` : null },
+                        { label: "LinkedIn", value: s.linkedin, href: s.linkedin },
+                        { label: "Elsewhere", value: s.otherSocial, href: s.otherSocial },
+                      ].map((item) => (
+                        <div key={item.label}>
+                          <dt className="label text-dust-deep">{item.label}</dt>
+                          <dd className="mt-1.5 text-sm break-words">
+                            {item.value ? (
+                              item.href && /^(https?:|mailto:|tel:)/.test(item.href) ? (
+                                <a
+                                  href={item.href}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="text-signal underline underline-offset-4"
+                                >
+                                  {item.value}
+                                </a>
+                              ) : (
+                                <span className="text-bone-dim">{item.value}</span>
+                              )
+                            ) : (
+                              <span className="text-dust-deep">—</span>
+                            )}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+
+                    <div>
+                      <p className="label text-dust-deep">Their story</p>
+                      <p className="mt-2 max-w-prose text-sm leading-relaxed whitespace-pre-line text-bone-dim">
+                        {s.about}
+                      </p>
+                    </div>
+
+                    <AdminSuggestionRow suggestion={s} />
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
 

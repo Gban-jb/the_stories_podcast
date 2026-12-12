@@ -115,3 +115,37 @@ export async function saveEpisodeAction(
     return { ok: false, message: "Couldn't save that episode." };
   }
 }
+
+const suggestionSchema = z.object({
+  id: z.string().min(1),
+  status: z.enum(["NEW", "REVIEWING", "CONTACTED", "BOOKED", "DECLINED"]),
+  notes: z.string().max(2000).optional(),
+});
+
+export async function updateSuggestionAction(
+  _prev: ActionResult | null,
+  formData: FormData,
+): Promise<ActionResult> {
+  await requireAdmin();
+
+  const parsed = suggestionSchema.safeParse({
+    id: formData.get("id"),
+    status: formData.get("status"),
+    notes: formData.get("notes") || undefined,
+  });
+
+  if (!parsed.success) {
+    return { ok: false, message: parsed.error.issues[0]?.message ?? "Invalid input." };
+  }
+
+  const { id, ...rest } = parsed.data;
+
+  try {
+    await db.guestSuggestion.update({ where: { id }, data: rest });
+    revalidatePath("/admin");
+    return { ok: true, message: "Saved." };
+  } catch (error) {
+    console.error("updateSuggestionAction failed", error);
+    return { ok: false, message: "Couldn't save that." };
+  }
+}
