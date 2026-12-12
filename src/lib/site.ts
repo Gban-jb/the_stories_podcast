@@ -89,7 +89,7 @@ export const mentorship = {
    * Shown to anyone who'd rather write than book. Leave empty to hide the
    * line entirely — better no address than a wrong one.
    */
-  contactEmail: "",
+  contactEmail: "thestoriespodcast.np@gmail.com",
 } as const;
 
 export const primaryChannel =

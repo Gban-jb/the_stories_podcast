@@ -109,9 +109,22 @@ export function MentorshipForm() {
           <CalendlyEmbed name={status.name} email={status.email} />
         </div>
 
-        <p className="mt-8 text-sm text-dust-deep">
+        <p className="mt-8 text-sm leading-relaxed text-dust-deep">
           Can&apos;t find a time that works? Your details are saved either way —
           we&apos;ll follow up.
+          {mentorship.contactEmail && (
+            <>
+              {" "}
+              Or reach us at{" "}
+              <a
+                href={`mailto:${mentorship.contactEmail}`}
+                className="break-all text-signal underline underline-offset-4 hover:no-underline"
+              >
+                {mentorship.contactEmail}
+              </a>
+              .
+            </>
+          )}
         </p>
       </div>
     );
@@ -361,6 +374,18 @@ export function MentorshipForm() {
             The same people who make the show. We&apos;ve been through these
             applications ourselves, and so has every guest on it.
           </p>
+
+          {mentorship.contactEmail && (
+            <p className="mt-5 text-xs leading-relaxed text-dust-deep">
+              Rather just write?{" "}
+              <a
+                href={`mailto:${mentorship.contactEmail}`}
+                className="break-all text-signal underline underline-offset-4 hover:no-underline"
+              >
+                {mentorship.contactEmail}
+              </a>
+            </p>
+          )}
         </div>
       </aside>
     </div>
