@@ -76,6 +76,22 @@ export const channels: Channel[] = [
   },
 ];
 
+/**
+ * The mentorship call. `calendlyUrl` is the only event the account publishes;
+ * `minutes` must match the length that event is actually set to, because the
+ * number is written into the page copy and a promise of a shorter call than
+ * Calendly offers is a broken promise.
+ */
+export const mentorship = {
+  calendlyUrl: "https://calendly.com/thestoriespodcast-np/30min",
+  minutes: 30,
+  /**
+   * Shown to anyone who'd rather write than book. Leave empty to hide the
+   * line entirely — better no address than a wrong one.
+   */
+  contactEmail: "",
+} as const;
+
 export const primaryChannel =
   channels.find((c) => c.primary) ?? channels[0];
 

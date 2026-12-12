@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, channels } from "@/lib/site";
+import { site, channels, mentorship } from "@/lib/site";
 import {
   getFeaturedEpisodeWithChapters,
   getLatestEpisodes,
@@ -133,6 +133,49 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* --- Mentorship --- */}
+      <section className="pt-28 md:pt-36">
+        <div className="shell">
+          <div className="border border-ink-edge bg-ink-raised p-9 md:p-14">
+            <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+              <div>
+                <p className="label text-signal">For listeners</p>
+                <h2 className="mt-4 max-w-xl text-title font-display">
+                  Are you looking for mentorship from us?
+                </h2>
+                <p className="mt-6 max-w-lg text-lede text-bone-dim">
+                  Everyone on this show got somewhere with help. Book a free{" "}
+                  {mentorship.minutes}-minute call, tell us where you are now,
+                  and we&apos;ll go from there.
+                </p>
+
+                <Link
+                  href="/mentorship"
+                  className="label mt-9 inline-block bg-signal px-7 py-4 text-ink transition-opacity hover:opacity-90"
+                >
+                  Book a free call
+                </Link>
+              </div>
+
+              <ul className="space-y-5 lg:pt-16">
+                {[
+                  "Undergraduate, graduate or PhD",
+                  "Engineering, medicine, computer science, business, agriculture — or something else",
+                  "Straight answers about where you actually stand",
+                ].map((item, i) => (
+                  <li key={item} className="flex gap-4 text-sm leading-relaxed text-dust">
+                    <span className="timecode shrink-0 text-cassette">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 

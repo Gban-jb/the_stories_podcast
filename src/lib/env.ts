@@ -16,6 +16,22 @@ const schema = z.object({
   ADMIN_SESSION_SECRET: z.string().min(16).optional(),
   /** Lets cron or a CI job POST /api/sync without a browser session. */
   SYNC_SECRET: z.string().min(16).optional(),
+  /**
+   * Google Form mirror for mentorship requests. All optional: without them
+   * requests are still stored, they just aren't copied to Google.
+   * GOOGLE_FORM_ID is the long id from the form's /viewform URL (the part
+   * after /d/e/), and each entry id is the digits in an `entry.<digits>`
+   * field name in the live form's HTML.
+   */
+  GOOGLE_FORM_ID: z.string().optional(),
+  GOOGLE_FORM_ENTRY_FIRST_NAME: z.string().optional(),
+  GOOGLE_FORM_ENTRY_LAST_NAME: z.string().optional(),
+  GOOGLE_FORM_ENTRY_EMAIL: z.string().optional(),
+  GOOGLE_FORM_ENTRY_GPA: z.string().optional(),
+  GOOGLE_FORM_ENTRY_LEVEL: z.string().optional(),
+  GOOGLE_FORM_ENTRY_FIELD: z.string().optional(),
+  GOOGLE_FORM_ENTRY_GOALS: z.string().optional(),
+
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
 });
 

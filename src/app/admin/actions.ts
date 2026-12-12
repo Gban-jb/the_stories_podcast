@@ -149,3 +149,37 @@ export async function updateSuggestionAction(
     return { ok: false, message: "Couldn't save that." };
   }
 }
+
+const mentorshipUpdateSchema = z.object({
+  id: z.string().min(1),
+  status: z.enum(["NEW", "REVIEWING", "CALL_BOOKED", "MET", "CLOSED"]),
+  notes: z.string().max(2000).optional(),
+});
+
+export async function updateMentorshipAction(
+  _prev: ActionResult | null,
+  formData: FormData,
+): Promise<ActionResult> {
+  await requireAdmin();
+
+  const parsed = mentorshipUpdateSchema.safeParse({
+    id: formData.get("id"),
+    status: formData.get("status"),
+    notes: formData.get("notes") || undefined,
+  });
+
+  if (!parsed.success) {
+    return { ok: false, message: parsed.error.issues[0]?.message ?? "Invalid input." };
+  }
+
+  const { id, ...rest } = parsed.data;
+
+  try {
+    await db.mentorshipRequest.update({ where: { id }, data: rest });
+    revalidatePath("/admin");
+    return { ok: true, message: "Saved." };
+  } catch (error) {
+    console.error("updateMentorshipAction failed", error);
+    return { ok: false, message: "Couldn't save that." };
+  }
+}

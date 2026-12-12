@@ -20,6 +20,7 @@ export function SiteFooter() {
               { href: "/episodes", label: "All episodes" },
               { href: "/about", label: "About the show" },
               { href: "/listen", label: "Where to listen" },
+              { href: "/mentorship", label: "Mentorship" },
               { href: "/suggest-a-guest", label: "Suggest a guest" },
             ].map((l) => (
               <li key={l.href}>

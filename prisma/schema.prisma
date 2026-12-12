@@ -142,3 +142,63 @@ model GuestSuggestion {
 
   @@index([status, createdAt(sort: Desc)])
 }
+
+enum StudyLevel {
+  UNDERGRADUATE
+  GRADUATE
+  PHD
+  UNDECIDED
+}
+
+enum StudyField {
+  ENGINEERING
+  MEDICAL
+  COMPUTER_SCIENCE
+  BUSINESS
+  AGRICULTURE
+  OTHER
+}
+
+enum MentorshipStatus {
+  NEW
+  REVIEWING
+  CALL_BOOKED
+  MET
+  CLOSED
+}
+
+/// Someone asking for mentorship. Holds their contact details and academic
+/// record, so it is never exposed through a public read path.
+model MentorshipRequest {
+  id String @id @default(cuid())
+
+  firstName String
+  lastName  String
+  email     String
+
+  /// Free text on purpose: a GPA is 3.8 in one country, 85% or "First
+  /// Division" in another, and normalising would lose information.
+  gpa String
+
+  level StudyLevel
+  field StudyField
+  /// What they typed when `field` is OTHER.
+  fieldOther String?
+
+  /// Anything else they want us to know before the call.
+  goals String?
+
+  status MentorshipStatus @default(NEW)
+  notes  String?
+
+  /// Whether the copy in Google Forms went through, so a failed forward can
+  /// be spotted and retried rather than silently losing the row there.
+  forwardedAt    DateTime?
+  forwardError   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([email])
+}

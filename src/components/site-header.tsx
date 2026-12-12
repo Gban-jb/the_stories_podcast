@@ -9,6 +9,7 @@ const nav = [
   { href: "/episodes", label: "Episodes" },
   { href: "/about", label: "About" },
   { href: "/listen", label: "Listen" },
+  { href: "/mentorship", label: "Mentorship" },
   { href: "/suggest-a-guest", label: "Suggest a guest" },
 ];
 

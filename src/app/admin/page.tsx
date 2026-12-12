@@ -9,6 +9,8 @@ import { signOutAction } from "./actions";
 import { AdminSyncButton } from "@/components/admin-sync-button";
 import { AdminEpisodeForm } from "@/components/admin-episode-form";
 import { AdminSuggestionRow } from "@/components/admin-suggestion-row";
+import { AdminMentorshipRow } from "@/components/admin-mentorship-row";
+import { fieldLabel, levelLabel } from "@/lib/mentorship";
 import { formatDate, formatDuration, formatEpisodeNumber } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -39,8 +41,16 @@ export default async function AdminPage() {
 
   if (!(await isSignedIn())) redirect("/admin/login");
 
-  const [episodes, lastRun, counts, subscribers, suggestions, newSuggestions] =
-    await Promise.all([
+  const [
+    episodes,
+    lastRun,
+    counts,
+    subscribers,
+    suggestions,
+    newSuggestions,
+    mentorships,
+    newMentorships,
+  ] = await Promise.all([
     db.episode.findMany({
       orderBy: { publishedAt: "desc" },
       take: 30,
@@ -66,6 +76,11 @@ export default async function AdminPage() {
         take: 50,
       }),
       db.guestSuggestion.count({ where: { status: "NEW" } }),
+      db.mentorshipRequest.findMany({
+        orderBy: [{ status: "asc" }, { createdAt: "desc" }],
+        take: 50,
+      }),
+      db.mentorshipRequest.count({ where: { status: "NEW" } }),
     ]);
 
   const countFor = (status: string) =>
@@ -88,13 +103,14 @@ export default async function AdminPage() {
         </form>
       </div>
 
-      <dl className="mt-10 grid gap-px border border-ink-edge bg-ink-edge sm:grid-cols-5">
+      <dl className="mt-10 grid gap-px border border-ink-edge bg-ink-edge sm:grid-cols-6">
         {[
           { label: "Published", value: countFor("PUBLISHED") },
           { label: "Draft", value: countFor("DRAFT") },
           { label: "Hidden", value: countFor("HIDDEN") },
           { label: "Subscribers", value: subscribers },
           { label: "New suggestions", value: newSuggestions },
+          { label: "Mentorship", value: newMentorships },
         ].map((stat) => (
           <div key={stat.label} className="bg-ink p-6">
             <dt className="label text-dust-deep">{stat.label}</dt>
@@ -133,6 +149,104 @@ export default async function AdminPage() {
               ` · ${lastRun.added} added, ${lastRun.updated} updated`}
             {lastRun.error && ` · ${lastRun.error}`}
           </p>
+        )}
+      </section>
+
+      <section className="mt-14">
+        <h2 className="font-display text-2xl">Mentorship requests</h2>
+        <p className="mt-2 text-sm text-dust">
+          Sent from /mentorship. Each one also went to Google Forms when that&apos;s
+          configured — a failure there is shown on the row.
+        </p>
+
+        {mentorships.length === 0 ? (
+          <p className="mt-8 text-dust">No requests yet.</p>
+        ) : (
+          <ul className="mt-8 space-y-px">
+            {mentorships.map((m) => (
+              <li key={m.id} className="border border-ink-edge bg-ink-raised">
+                <details className="group">
+                  <summary className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-2 p-5 hover:bg-ink">
+                    <span className="min-w-0 flex-1 truncate font-display text-lg">
+                      {m.firstName} {m.lastName}
+                    </span>
+                    <span className="label shrink-0 text-cassette">
+                      {levelLabel(m.level)}
+                    </span>
+                    <span className="label shrink-0 text-dust">
+                      {fieldLabel(m.field, m.fieldOther)}
+                    </span>
+                    <span
+                      className={`label shrink-0 ${
+                        m.status === "NEW" ? "text-signal" : "text-dust-deep"
+                      }`}
+                    >
+                      {m.status.replace("_", " ").toLowerCase()}
+                    </span>
+                    {m.forwardError && (
+                      <span className="label shrink-0 text-peak" title={m.forwardError}>
+                        not in google
+                      </span>
+                    )}
+                    <span className="timecode shrink-0 text-xs text-dust-deep">
+                      {formatDate(m.createdAt)}
+                    </span>
+                    <span
+                      className="shrink-0 text-dust transition-transform group-open:rotate-45"
+                      aria-hidden="true"
+                    >
+                      +
+                    </span>
+                  </summary>
+
+                  <div className="space-y-6 border-t border-ink-edge p-5">
+                    <dl className="grid gap-4 sm:grid-cols-3">
+                      <div>
+                        <dt className="label text-dust-deep">Email</dt>
+                        <dd className="mt-1.5 text-sm break-words">
+                          <a
+                            href={`mailto:${m.email}`}
+                            className="text-signal underline underline-offset-4"
+                          >
+                            {m.email}
+                          </a>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="label text-dust-deep">GPA</dt>
+                        <dd className="mt-1.5 text-sm text-bone-dim">{m.gpa}</dd>
+                      </div>
+                      <div>
+                        <dt className="label text-dust-deep">In Google Forms</dt>
+                        <dd className="mt-1.5 text-sm">
+                          {m.forwardedAt ? (
+                            <span className="text-cassette">
+                              yes, {formatDate(m.forwardedAt)}
+                            </span>
+                          ) : (
+                            <span className="text-peak">
+                              no — {m.forwardError ?? "not attempted"}
+                            </span>
+                          )}
+                        </dd>
+                      </div>
+                    </dl>
+
+                    {m.goals && (
+                      <div>
+                        <p className="label text-dust-deep">What they said</p>
+                        <p className="mt-2 max-w-prose text-sm leading-relaxed whitespace-pre-line text-bone-dim">
+                          {m.goals}
+                        </p>
+                      </div>
+                    )}
+
+                    <AdminMentorshipRow request={m} />
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
 
