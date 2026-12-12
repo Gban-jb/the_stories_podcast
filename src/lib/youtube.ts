@@ -157,10 +157,40 @@ export function parseEpisodeNumber(title: string): number | null {
 }
 
 /** Drop the leading "042 — " so the site's title isn't redundant with EP 042. */
+/**
+ * YouTube titles are written for YouTube: emoji earn clicks in a sidebar. Set
+ * in a didone at display size they become full-colour blocks that overpower
+ * the words, so they come off here. The raw title is still kept on the video
+ * record, and nothing about the channel changes.
+ *
+ * Covers pictographs, flags (pairs of regional indicators), skin-tone
+ * modifiers, ZWJ sequences and the variation selectors that join them, plus
+ * the dingbats and symbols ranges that aren't Extended_Pictographic.
+ */
+const EMOJI =
+  /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u{FE0F}\u{FE0E}\u{20E3}\u{200D}]/gu;
+
+export function stripEmoji(input: string): string {
+  return (
+    input
+      .replace(EMOJI, " ")
+      // Collapse the gaps the emoji left, including before punctuation.
+      .replace(/\s+/g, " ")
+      .replace(/\s+([,.!?;:])/g, "$1")
+      // A title that was only "🎙️ — Something" shouldn't keep the orphan dash.
+      .replace(/^[\s\-–—:|·•]+/, "")
+      .replace(/[\s\-–—:|·•]+$/, "")
+      .trim()
+  );
+}
+
 export function cleanTitle(title: string): string {
-  return title
-    .replace(/^\s*(?:ep(?:isode)?\.?\s*)?#?\d{1,4}\s*[-–—:.|]\s*/i, "")
-    .trim() || title.trim();
+  const withoutNumber = title.replace(
+    /^\s*(?:ep(?:isode)?\.?\s*)?#?\d{1,4}\s*[-–—:.|]\s*/i,
+    "",
+  );
+  // Fall back rather than return an empty string for an all-emoji title.
+  return stripEmoji(withoutNumber) || stripEmoji(title) || title.trim();
 }
 
 /** Every video on the channel, newest first. Paginates until YouTube stops. */
