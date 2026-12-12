@@ -51,7 +51,7 @@ export default function OpenGraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ color: "#f2ebe2", fontSize: 128, lineHeight: 1 }}>
-            {site.name}
+            {site.shortName}
           </div>
           <div
             style={{

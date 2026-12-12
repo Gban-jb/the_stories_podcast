@@ -7,7 +7,7 @@ export function SiteFooter() {
     <footer className="mt-32 border-t border-ink-edge">
       <div className="shell grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:py-20">
         <div>
-          <p className="font-display text-3xl leading-none">{site.name}</p>
+          <p className="font-display text-3xl leading-none">{site.shortName}</p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-dust">
             {site.tagline} New episodes {site.cadence}.
           </p>

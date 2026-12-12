@@ -46,7 +46,7 @@ export function SiteHeader() {
           aria-label={`${site.name} home`}
         >
           <span className="font-display text-2xl leading-none tracking-tight">
-            {site.name}
+            {site.shortName}
           </span>
           {/* The recording lamp: the show is on air, and the dot says so. */}
           <span
