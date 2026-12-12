@@ -31,7 +31,7 @@ type Status =
   | { kind: "failed"; message: string };
 
 const field =
-  "mt-2.5 w-full border border-ink-edge-strong bg-ink-raised px-4 py-3.5 text-sm text-bone placeholder:text-dust-deep transition-colors focus:border-signal focus:outline-none";
+  "mt-2.5 w-full border border-rule-strong bg-paper-sunk px-4 py-3.5 text-sm text-ink placeholder:text-muted transition-colors focus:border-brick focus:outline-none";
 
 export function GuestSuggestionForm() {
   const [values, setValues] = useState<Fields>(empty);
@@ -97,12 +97,12 @@ export function GuestSuggestionForm() {
 
   if (status.kind === "sent") {
     return (
-      <div className="border border-signal/30 bg-ink-raised p-9 md:p-12">
-        <p className="label text-signal">Received</p>
+      <div className="border border-brick/30 bg-paper-sunk p-9 md:p-12">
+        <p className="label text-brick">Received</p>
         <h2 className="mt-5 max-w-xl text-title font-display">
           {status.name} is on the list.
         </h2>
-        <p className="mt-5 max-w-lg text-dust">
+        <p className="mt-5 max-w-lg text-body">
           We read every suggestion ourselves. If it&apos;s a fit we&apos;ll reach
           out to them directly — that can take a few weeks, and we don&apos;t
           get to everyone.
@@ -111,7 +111,7 @@ export function GuestSuggestionForm() {
         <button
           type="button"
           onClick={() => setStatus({ kind: "editing" })}
-          className="label mt-10 border border-ink-edge-strong px-5 py-3.5 text-bone transition-colors hover:border-signal hover:text-signal"
+          className="label mt-10 border border-rule-strong px-5 py-3.5 text-ink transition-colors hover:border-brick hover:text-brick"
         >
           Suggest someone else
         </button>
@@ -135,13 +135,13 @@ export function GuestSuggestionForm() {
 
           {/* --- Who --- */}
           <div className="flex items-baseline gap-4">
-            <span className="timecode text-xs text-signal-deep">01</span>
+            <span className="timecode text-xs text-brick-deep">01</span>
             <h2 className="font-display text-2xl">Who they are</h2>
           </div>
 
           <div className="mt-7 grid gap-6 sm:grid-cols-2">
             <div>
-              <label htmlFor="firstName" className="label text-dust-deep">
+              <label htmlFor="firstName" className="label text-muted">
                 First name
               </label>
               <input
@@ -154,12 +154,12 @@ export function GuestSuggestionForm() {
                 className={field}
               />
               {errors.firstName && (
-                <p className="mt-2 text-xs text-peak">{errors.firstName}</p>
+                <p className="mt-2 text-xs text-brick">{errors.firstName}</p>
               )}
             </div>
 
             <div>
-              <label htmlFor="lastName" className="label text-dust-deep">
+              <label htmlFor="lastName" className="label text-muted">
                 Last name
               </label>
               <input
@@ -172,21 +172,21 @@ export function GuestSuggestionForm() {
                 className={field}
               />
               {errors.lastName && (
-                <p className="mt-2 text-xs text-peak">{errors.lastName}</p>
+                <p className="mt-2 text-xs text-brick">{errors.lastName}</p>
               )}
             </div>
           </div>
 
           {/* --- How to reach them --- */}
           <div className="mt-14 flex items-baseline gap-4">
-            <span className="timecode text-xs text-signal-deep">02</span>
+            <span className="timecode text-xs text-brick-deep">02</span>
             <h2 className="font-display text-2xl">How we reach them</h2>
           </div>
 
-          <p className="mt-3 flex flex-wrap items-center gap-2.5 text-sm text-dust">
+          <p className="mt-3 flex flex-wrap items-center gap-2.5 text-sm text-body">
             <span
               className={`size-1.5 rounded-full transition-colors ${
-                reachable ? "bg-signal" : "bg-ink-edge-strong"
+                reachable ? "bg-brick" : "bg-rule-strong"
               }`}
               aria-hidden="true"
             />
@@ -197,7 +197,7 @@ export function GuestSuggestionForm() {
 
           <div className="mt-7 grid gap-6 sm:grid-cols-2">
             <div>
-              <label htmlFor="email" className="label text-dust-deep">
+              <label htmlFor="email" className="label text-muted">
                 Email
               </label>
               <input
@@ -211,11 +211,11 @@ export function GuestSuggestionForm() {
                 aria-invalid={Boolean(errors.email)}
                 className={field}
               />
-              {errors.email && <p className="mt-2 text-xs text-peak">{errors.email}</p>}
+              {errors.email && <p className="mt-2 text-xs text-brick">{errors.email}</p>}
             </div>
 
             <div>
-              <label htmlFor="phone" className="label text-dust-deep">
+              <label htmlFor="phone" className="label text-muted">
                 Phone
               </label>
               <input
@@ -229,11 +229,11 @@ export function GuestSuggestionForm() {
                 aria-invalid={Boolean(errors.phone)}
                 className={field}
               />
-              {errors.phone && <p className="mt-2 text-xs text-peak">{errors.phone}</p>}
+              {errors.phone && <p className="mt-2 text-xs text-brick">{errors.phone}</p>}
             </div>
 
             <div>
-              <label htmlFor="linkedin" className="label text-dust-deep">
+              <label htmlFor="linkedin" className="label text-muted">
                 LinkedIn
               </label>
               <input
@@ -247,7 +247,7 @@ export function GuestSuggestionForm() {
             </div>
 
             <div>
-              <label htmlFor="otherSocial" className="label text-dust-deep">
+              <label htmlFor="otherSocial" className="label text-muted">
                 Anywhere else
               </label>
               <input
@@ -262,25 +262,25 @@ export function GuestSuggestionForm() {
           </div>
 
           {errors.contact && (
-            <p role="alert" className="mt-4 text-sm text-peak">
+            <p role="alert" className="mt-4 text-sm text-brick">
               {errors.contact}
             </p>
           )}
 
           {/* --- Why --- */}
           <div className="mt-14 flex items-baseline gap-4">
-            <span className="timecode text-xs text-signal-deep">03</span>
+            <span className="timecode text-xs text-brick-deep">03</span>
             <h2 className="font-display text-2xl">Why them</h2>
           </div>
 
-          <p className="mt-3 max-w-lg text-sm text-dust">
+          <p className="mt-3 max-w-lg text-sm text-body">
             The part that decides it. What did they go through, and what would
             they be able to tell someone who&apos;s about to go through the same
             thing?
           </p>
 
           <div className="mt-7">
-            <label htmlFor="about" className="label text-dust-deep">
+            <label htmlFor="about" className="label text-muted">
               Their story
             </label>
             <textarea
@@ -300,41 +300,41 @@ export function GuestSuggestionForm() {
               id="about-meter"
               className="mt-3 flex items-center justify-between gap-4"
             >
-              <div className="h-px flex-1 bg-ink-edge">
+              <div className="h-px flex-1 bg-rule">
                 <div
-                  className="h-px bg-signal transition-[width] duration-300"
+                  className="h-px bg-brick transition-[width] duration-300"
                   style={{
                     width: `${Math.min(100, (aboutLength / ABOUT_MIN) * 100).toFixed(1)}%`,
                   }}
                 />
               </div>
-              <span className="timecode shrink-0 text-xs text-dust-deep">
+              <span className="timecode shrink-0 text-xs text-muted">
                 {aboutLength < ABOUT_MIN
                   ? `${ABOUT_MIN - aboutLength} more`
                   : `${aboutLength} / ${ABOUT_MAX}`}
               </span>
             </div>
 
-            {errors.about && <p className="mt-2 text-xs text-peak">{errors.about}</p>}
+            {errors.about && <p className="mt-2 text-xs text-brick">{errors.about}</p>}
           </div>
 
           <div className="mt-12 flex flex-wrap items-center gap-6">
             <button
               type="submit"
               disabled={sending}
-              className="label bg-signal px-7 py-4 text-ink transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="label bg-brick px-7 py-4 text-paper transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {sending ? "Sending…" : "Send the suggestion"}
             </button>
 
             {status.kind === "failed" && (
-              <p role="alert" className="text-sm text-peak">
+              <p role="alert" className="text-sm text-brick">
                 {status.message}
               </p>
             )}
           </div>
 
-          <p className="mt-8 max-w-md text-xs leading-relaxed text-dust-deep">
+          <p className="mt-8 max-w-md text-xs leading-relaxed text-muted">
             You&apos;re sharing someone else&apos;s contact details, so please
             only suggest a person who&apos;d be glad to hear from us. We use what
             you send to get in touch about the show and nothing else.
@@ -344,24 +344,24 @@ export function GuestSuggestionForm() {
 
       {/* --- The live preview --- */}
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <p className="label text-dust-deep">The episode you&apos;re proposing</p>
+        <p className="label text-muted">The episode you&apos;re proposing</p>
 
-        <div className="mt-5 border border-ink-edge bg-ink-raised p-6">
-          <div className="label flex items-center gap-2.5 text-dust-deep">
-            <span className="text-signal-deep">EP ???</span>
+        <div className="mt-5 border border-rule bg-paper-sunk p-6">
+          <div className="label flex items-center gap-2.5 text-muted">
+            <span className="text-brick-deep">EP ???</span>
             <span aria-hidden="true">·</span>
             <span className="timecode normal-case tracking-normal">--:--</span>
           </div>
 
           <h3
             className={`mt-3.5 font-display text-3xl leading-tight transition-colors ${
-              fullName ? "text-bone" : "text-dust-deep"
+              fullName ? "text-ink" : "text-muted"
             }`}
           >
             {fullName || "Their name"}
           </h3>
 
-          <p className="mt-3 line-clamp-4 min-h-[4.5rem] text-sm leading-relaxed text-dust">
+          <p className="mt-3 line-clamp-4 min-h-[4.5rem] text-sm leading-relaxed text-body">
             {values.about.trim() || "And the story only they can tell."}
           </p>
 
@@ -376,7 +376,7 @@ export function GuestSuggestionForm() {
           />
         </div>
 
-        <p className="mt-5 max-w-xs text-xs leading-relaxed text-dust-deep">
+        <p className="mt-5 max-w-xs text-xs leading-relaxed text-muted">
           Every episode started as somebody telling us about somebody else.
         </p>
       </aside>

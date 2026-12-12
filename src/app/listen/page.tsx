@@ -18,7 +18,7 @@ export default async function ListenPage() {
   return (
     <div className="pt-14 md:pt-20">
       <header className="shell">
-        <p className="label text-dust-deep">Where to listen</p>
+        <p className="label text-muted">Where to listen</p>
         <h1 className="mt-4 max-w-3xl text-title font-display">
           Episodes go up on {primaryChannel.label}. Everything else is around them.
         </h1>
@@ -26,37 +26,37 @@ export default async function ListenPage() {
       </header>
 
       <section className="shell mt-14">
-        <ul className="grid gap-px border border-ink-edge bg-ink-edge sm:grid-cols-2">
+        <ul className="grid gap-px border border-rule bg-rule sm:grid-cols-2">
           {channels.map((channel) => (
             <li key={channel.id} className={channel.primary ? "sm:col-span-2" : undefined}>
               <a
                 href={channel.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex h-full items-start justify-between gap-6 bg-ink p-7 transition-colors hover:bg-ink-raised md:p-9"
+                className="group flex h-full items-start justify-between gap-6 bg-paper p-7 transition-colors hover:bg-paper-sunk md:p-9"
               >
                 <span className="flex items-start gap-5">
                   <ChannelIcon
                     icon={channel.icon}
-                    className={`mt-1 shrink-0 transition-colors group-hover:text-signal ${
-                      channel.primary ? "size-8 text-signal" : "size-6 text-dust"
+                    className={`mt-1 shrink-0 transition-colors group-hover:text-brick ${
+                      channel.primary ? "size-8 text-brick" : "size-6 text-body"
                     }`}
                   />
                   <span>
                     <span
-                      className={`block font-display transition-colors group-hover:text-signal ${
+                      className={`block font-display transition-colors group-hover:text-brick ${
                         channel.primary ? "text-4xl" : "text-2xl"
                       }`}
                     >
                       {channel.label}
                     </span>
-                    <span className="mt-2 block max-w-sm text-sm text-dust">
+                    <span className="mt-2 block max-w-sm text-sm text-body">
                       {channel.note}
                     </span>
                   </span>
                 </span>
                 <span
-                  className="label shrink-0 text-dust-deep transition-colors group-hover:text-signal"
+                  className="label shrink-0 text-muted transition-colors group-hover:text-brick"
                   aria-hidden="true"
                 >
                   ↗
@@ -69,8 +69,8 @@ export default async function ListenPage() {
 
       <section className="shell mt-24 grid gap-10 md:grid-cols-2 md:gap-20">
         <div>
-          <h2 className="label text-dust-deep">Or by email</h2>
-          <p className="mt-4 text-lede text-bone-dim">
+          <h2 className="label text-muted">Or by email</h2>
+          <p className="mt-4 text-lede text-body">
             One note each time an episode goes up. New ones land {site.cadence}.
           </p>
         </div>

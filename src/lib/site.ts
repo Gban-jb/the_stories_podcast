@@ -12,6 +12,13 @@ export const site = {
   shortName: "Stories",
   /** Shown after the name in the title bar and on social cards. */
   tagline: "A podcast of true accounts, told once, at length.",
+  /**
+   * The masthead headline, set in two lines: the second is the one that goes
+   * italic and brick red. Both come from the Figma.
+   */
+  headline: { lead: "True stories,", accent: "told at length." },
+  /** The masthead's standfirst, beside the waveform. */
+  lede: "Long-form conversations with people who lived through something worth an hour of your attention.",
   description:
     "Long-form conversations with people who lived through something worth an hour of your attention. New episode every Thursday, filmed and released on YouTube.",
   /** Set this to the deployed origin before launch — used for canonical URLs and social cards. */

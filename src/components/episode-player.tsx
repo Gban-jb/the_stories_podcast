@@ -54,7 +54,7 @@ export function EpisodePlayer({
 
       {chapters.length > 0 && (
         <div className="mt-10">
-          <h2 className="label text-dust-deep">Chapters</h2>
+          <h2 className="label text-muted">Chapters</h2>
           <ol className="mt-4">
             {chapters.map((chapter) => {
               const active = startSeconds === chapter.startSeconds;
@@ -66,20 +66,20 @@ export function EpisodePlayer({
                     aria-current={active ? "true" : undefined}
                     className={`group flex w-full items-baseline gap-5 border-b py-3.5 text-left transition-colors ${
                       active
-                        ? "border-signal/50"
-                        : "border-ink-edge hover:border-signal/30"
+                        ? "border-brick/50"
+                        : "border-rule hover:border-brick/30"
                     }`}
                   >
                     <span
                       className={`timecode shrink-0 text-xs ${
-                        active ? "text-signal" : "text-cassette"
+                        active ? "text-brick" : "text-muted"
                       }`}
                     >
                       {formatDuration(chapter.startSeconds)}
                     </span>
                     <span
                       className={`text-sm transition-colors ${
-                        active ? "text-signal" : "text-bone-dim group-hover:text-bone"
+                        active ? "text-brick" : "text-body group-hover:text-ink"
                       }`}
                     >
                       {chapter.title}

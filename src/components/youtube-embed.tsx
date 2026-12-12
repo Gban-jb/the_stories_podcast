@@ -54,7 +54,7 @@ export function YouTubeEmbed({
 
   return (
     <div
-      className={`group relative aspect-video w-full overflow-hidden bg-ink-sunk ${className}`}
+      className={`group relative aspect-video w-full overflow-hidden bg-paper-sunk ${className}`}
     >
       {active ? (
         <iframe
@@ -80,13 +80,13 @@ export function YouTubeEmbed({
             seed={youtubeId}
             priority={priority}
             sizes="(max-width: 768px) 100vw, 60vw"
-            className="object-cover opacity-80 saturate-[0.85] transition duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.02] group-hover:opacity-100 group-hover:saturate-100"
+            className="object-cover transition duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.02]"
           />
           {/* Weight the bottom so the runtime badge stays legible on any still. */}
-          <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
+          <span className="absolute inset-0 bg-gradient-to-t from-dark/70 via-dark/10 to-transparent" />
 
           <span className="absolute inset-0 grid place-items-center">
-            <span className="grid size-20 place-items-center rounded-full border border-signal/40 bg-ink/60 backdrop-blur-sm transition duration-500 ease-[var(--ease-out-soft)] group-hover:border-signal group-hover:bg-signal group-hover:text-ink sm:size-24">
+            <span className="grid size-20 place-items-center rounded-full border border-brick/40 bg-paper/60 backdrop-blur-sm transition duration-500 ease-[var(--ease-out-soft)] group-hover:border-brick group-hover:bg-brick group-hover:text-paper sm:size-24">
               <svg viewBox="0 0 24 24" className="ml-1 size-7 fill-current" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
@@ -94,7 +94,7 @@ export function YouTubeEmbed({
           </span>
 
           {durationSeconds ? (
-            <span className="timecode absolute right-3 bottom-3 bg-ink/80 px-2 py-1 text-xs text-bone">
+            <span className="timecode absolute right-3 bottom-3 bg-paper/80 px-2 py-1 text-xs text-ink">
               {formatDuration(durationSeconds)}
             </span>
           ) : null}

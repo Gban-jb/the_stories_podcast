@@ -36,13 +36,13 @@ export function EpisodeStill({
 
   return (
     <div
-      className="absolute inset-0 flex items-center gap-[2px] bg-ink-sunk px-5"
+      className="absolute inset-0 flex items-center gap-[2px] bg-paper-sunk px-5"
       aria-hidden="true"
     >
       {bars.map((value, i) => (
         <span
           key={i}
-          className="flex-1 rounded-t-[1px] bg-ink-edge-strong"
+          className="flex-1 rounded-t-[1px] bg-rule-strong"
           style={{ height: `${Math.max(3, value * 55).toFixed(2)}%` }}
         />
       ))}

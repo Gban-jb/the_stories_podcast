@@ -15,6 +15,11 @@ type WaveformProps = {
   animate?: boolean;
   /** Tailwind height class on the bar row. */
   heightClassName?: string;
+  /**
+   * Colour of the unplayed bars. The default suits paper; the masthead draws
+   * its waveform in brick, and a dark band needs one that reads on #291E1D.
+   */
+  barClassName?: string;
 };
 
 /**
@@ -32,6 +37,7 @@ export function Waveform({
   className = "",
   animate = false,
   heightClassName = "h-16",
+  barClassName = "bg-rule-strong",
 }: WaveformProps) {
   const values = bars ?? waveformBars(seed ?? "stories", count);
   const played = progress == null ? -1 : Math.round(progress * values.length);
@@ -45,7 +51,7 @@ export function Waveform({
             <span
               key={i}
               className={`flex-1 origin-bottom rounded-t-[1px] transition-colors duration-500 ${
-                isPlayed ? "bg-signal" : "bg-ink-edge-strong"
+                isPlayed ? "bg-brick" : barClassName
               }`}
               style={{
                 /**
@@ -77,7 +83,7 @@ export function Waveform({
           {marks.map((at, i) => (
             <span
               key={i}
-              className="absolute top-0 h-2 w-px bg-cassette/60"
+              className="absolute top-0 h-2 w-px bg-muted/60"
               style={{
                 left: `${Math.min(100, Math.max(0, at * 100)).toFixed(3)}%`,
               }}

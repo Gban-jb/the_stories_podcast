@@ -32,12 +32,12 @@ export function ShareLinks({ url, title }: { url: string; title: string }) {
 
   return (
     <div>
-      <p className="label text-dust-deep">Pass it on</p>
+      <p className="label text-muted">Pass it on</p>
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={copy}
-          className="label border border-ink-edge-strong px-3.5 py-2.5 text-bone transition-colors hover:border-signal hover:text-signal"
+          className="label border border-rule-strong px-3.5 py-2.5 text-ink transition-colors hover:border-brick hover:text-brick"
         >
           {copied ? "Link copied" : "Copy link"}
         </button>
@@ -47,7 +47,7 @@ export function ShareLinks({ url, title }: { url: string; title: string }) {
             href={t.href}
             target="_blank"
             rel="noreferrer"
-            className="label border border-ink-edge-strong px-3.5 py-2.5 text-dust transition-colors hover:border-signal hover:text-signal"
+            className="label border border-rule-strong px-3.5 py-2.5 text-body transition-colors hover:border-brick hover:text-brick"
           >
             {t.label}
           </a>

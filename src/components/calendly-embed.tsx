@@ -74,7 +74,7 @@ export function CalendlyEmbed({
       {!failed && (
         <div
           ref={containerRef}
-          className="min-h-[640px] w-full border border-ink-edge bg-ink-raised"
+          className="min-h-[640px] w-full border border-rule bg-paper-sunk"
         />
       )}
 
@@ -84,7 +84,7 @@ export function CalendlyEmbed({
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="label inline-flex items-center gap-2 border-b border-signal/40 pb-1.5 text-signal transition-colors hover:border-signal"
+          className="label inline-flex items-center gap-2 border-b border-brick/40 pb-1.5 text-brick transition-colors hover:border-brick"
         >
           {failed ? "Open the booking page" : "Or open it in a new tab"}
           <span aria-hidden="true">↗</span>

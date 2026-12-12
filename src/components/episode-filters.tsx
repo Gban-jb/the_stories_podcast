@@ -66,22 +66,22 @@ export function EpisodeFilters({ tags }: { tags: Tag[] }) {
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder="Search titles, notes and transcripts"
-            className="w-full border border-ink-edge-strong bg-ink-raised px-4 py-3.5 text-sm text-bone placeholder:text-dust-deep focus:border-signal focus:outline-none"
+            className="w-full border border-rule-strong bg-paper-sunk px-4 py-3.5 text-sm text-ink placeholder:text-muted focus:border-brick focus:outline-none"
           />
         </div>
 
         <div className="flex items-center gap-3">
-          <label htmlFor="episode-sort" className="label text-dust-deep">
+          <label htmlFor="episode-sort" className="label text-muted">
             Sort
           </label>
           <select
             id="episode-sort"
             value={activeSort}
             onChange={(e) => apply({ sort: e.target.value })}
-            className="border border-ink-edge-strong bg-ink-raised px-3 py-3.5 text-sm text-bone focus:border-signal focus:outline-none"
+            className="border border-rule-strong bg-paper-sunk px-3 py-3.5 text-sm text-ink focus:border-brick focus:outline-none"
           >
             {sorts.map((s) => (
-              <option key={s.value} value={s.value} className="bg-ink-raised">
+              <option key={s.value} value={s.value} className="bg-paper-sunk">
                 {s.label}
               </option>
             ))}
@@ -97,8 +97,8 @@ export function EpisodeFilters({ tags }: { tags: Tag[] }) {
             aria-pressed={!activeTag}
             className={`label border px-3 py-2 transition-colors ${
               !activeTag
-                ? "border-signal bg-signal text-ink"
-                : "border-ink-edge-strong text-dust hover:border-signal hover:text-signal"
+                ? "border-brick bg-brick text-paper"
+                : "border-rule-strong text-body hover:border-brick hover:text-brick"
             }`}
           >
             All
@@ -113,8 +113,8 @@ export function EpisodeFilters({ tags }: { tags: Tag[] }) {
                 aria-pressed={active}
                 className={`label border px-3 py-2 transition-colors ${
                   active
-                    ? "border-signal bg-signal text-ink"
-                    : "border-ink-edge-strong text-dust hover:border-signal hover:text-signal"
+                    ? "border-brick bg-brick text-paper"
+                    : "border-rule-strong text-body hover:border-brick hover:text-brick"
                 }`}
               >
                 {tag.name}

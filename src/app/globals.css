@@ -8,43 +8,63 @@
   warm palette from going monochrome — it's reserved for timecode and metadata.
 */
 @theme {
-  --color-ink: #16110f;
-  --color-ink-raised: #201917;
-  --color-ink-sunk: #100c0b;
-  --color-ink-edge: #302623;
-  --color-ink-edge-strong: #453733;
+  /*
+    Taken from the Figma. Hexes marked (figma) are read straight off the file;
+    the rest are derived from them — a hairline, a hover, a raised panel — and
+    are the only places this palette invents anything.
+  */
 
-  --color-bone: #f2ebe2;
-  --color-bone-dim: #cdc2b7;
-  --color-dust: #a2938a;
-  --color-dust-deep: #7a6d65;
+  /* Surfaces */
+  --color-paper: #faf6ef; /* (figma) the page */
+  --color-paper-sunk: #f3ece1; /* derived: a card lifted off the paper */
+  --color-blush: #f3e4d8; /* (figma) tinted bands: the premise, mentorship */
+  --color-dark: #291e1d; /* (figma) featured episode, footer */
+  --color-dark-raised: #352725; /* (figma) the chapter panel */
+  --color-cream: #fff4e7; /* (figma) headings on a dark band */
 
-  --color-signal: #e8b04b;
-  --color-signal-deep: #b9862c;
-  --color-peak: #d14b32;
-  --color-cassette: #6f8b86;
+  /* Ink */
+  --color-ink: #211a19; /* (figma) display headings */
+  --color-body: #61544b; /* (figma) body copy */
+  --color-muted: #8a7c71; /* derived: metadata, quieter than body */
 
-  --font-display: var(--font-bodoni), "Bodoni MT", Didot, Georgia, serif;
-  --font-body: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  /* Rules */
+  --color-rule: #e4d9cb; /* derived: hairline on paper */
+  --color-rule-strong: #d2c3b1; /* derived: input and button borders */
+  --color-rule-dark: #56423d; /* (figma) hairline inside a dark band */
+
+  /* Accent — one red, used for anything live or actionable and nothing else */
+  --color-brick: #982f23; /* (figma) */
+  --color-brick-deep: #7b251b; /* derived: hover */
+  --color-ember: #ffae81; /* (figma) the accent on a dark band: buttons, live dot */
+  --color-ember-deep: #f09260; /* derived: hover */
+
+  --font-display: var(--font-lora), Lora, Georgia, serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
 
-  /* A tighter, more editorial scale than the default ramp. */
-  --text-display: clamp(2.75rem, 9vw, 7.5rem);
-  --text-display--line-height: 0.92;
-  --text-title: clamp(2rem, 4.5vw, 3.5rem);
-  --text-title--line-height: 1.02;
-  --text-lede: clamp(1.0625rem, 1.6vw, 1.375rem);
-  --text-lede--line-height: 1.55;
+  /*
+    Straight from the Figma's type panel: hero Lora 100/102 at -4%, section
+    heading 55/69 at -3%, body Inter 17/27, label Plex Mono 11/15 at +5%.
+    The two display sizes are clamped so they hold up below 1440.
+  */
+  --text-display: clamp(2.75rem, 7vw, 6.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.04em;
+  --text-title: clamp(1.875rem, 3.8vw, 3.4375rem);
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.03em;
+  --text-lede: 1.0625rem;
+  --text-lede--line-height: 1.6;
   --text-label: 0.6875rem;
-  --text-label--line-height: 1;
-  --text-label--letter-spacing: 0.18em;
+  --text-label--line-height: 1.35;
+  --text-label--letter-spacing: 0.05em;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   * {
-    border-color: var(--color-ink-edge);
+    border-color: var(--color-rule);
   }
 
   html {
@@ -68,30 +88,35 @@
   }
 
   body {
-    background-color: var(--color-ink);
-    color: var(--color-bone);
+    background-color: var(--color-paper);
+    color: var(--color-body);
     font-family: var(--font-body);
     font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Bodoni's thin strokes need real optical sizing to survive at display size. */
+  /*
+    Lora is set at Regular throughout, as the Figma has it — the weight comes
+    from the size, not the stroke. Headings default to ink because most sit on
+    paper; the three dark bands set their own colour on the heading itself.
+  */
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    font-weight: 400;
+    color: var(--color-ink);
+    letter-spacing: -0.03em;
   }
 
   ::selection {
-    background-color: var(--color-signal);
-    color: var(--color-ink);
+    background-color: var(--color-brick);
+    color: var(--color-paper);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--color-brick);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -142,8 +167,8 @@
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
+  opacity: 0.025;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -192,7 +217,14 @@
 @utility line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  /*
+    Lora's ascenders and descenders overflow a 1.02 line box, so the clip
+    would cut the glyphs. The padding gives them room and the matching
+    negative margin takes it straight back off the flow, keeping the leading
+    between the two display lines at exactly the Figma's 102/100.
+  */
+  padding-block: 0.16em;
+  margin-block: -0.16em;
 
   & > span {
     display: block;

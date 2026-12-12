@@ -51,7 +51,7 @@ export default async function EpisodesPage({
   return (
     <div className="pt-14 md:pt-20">
       <div className="shell">
-        <p className="label text-dust-deep">Every episode</p>
+        <p className="label text-muted">Every episode</p>
         <h1 className="mt-4 max-w-3xl text-title font-display">
           The whole archive, searchable down to the transcript.
         </h1>
@@ -63,7 +63,7 @@ export default async function EpisodesPage({
       </div>
 
       <div className="shell mt-10">
-        <p className="label text-dust-deep" aria-live="polite">
+        <p className="label text-muted" aria-live="polite">
           {result.total === 0
             ? "No matches"
             : `${result.total} episode${result.total === 1 ? "" : "s"}`}
@@ -76,12 +76,12 @@ export default async function EpisodesPage({
           <h2 className="max-w-lg font-display text-2xl">
             Nothing matched that.
           </h2>
-          <p className="mt-4 max-w-md text-dust">
+          <p className="mt-4 max-w-md text-body">
             Try a shorter phrase, or clear the filters to see everything.
           </p>
           <Link
             href="/episodes"
-            className="label mt-7 inline-block border border-ink-edge-strong px-5 py-3 text-bone transition-colors hover:border-signal hover:text-signal"
+            className="label mt-7 inline-block border border-rule-strong px-5 py-3 text-ink transition-colors hover:border-brick hover:text-brick"
           >
             Clear filters
           </Link>
@@ -96,27 +96,27 @@ export default async function EpisodesPage({
 
       {result.pageCount > 1 && (
         <nav
-          className="shell mt-20 flex items-center justify-between gap-4 border-t border-ink-edge pt-8"
+          className="shell mt-20 flex items-center justify-between gap-4 border-t border-rule pt-8"
           aria-label="Pagination"
         >
           {result.page > 1 ? (
-            <Link href={buildPageHref(result.page - 1)} className="label text-bone hover:text-signal">
+            <Link href={buildPageHref(result.page - 1)} className="label text-ink hover:text-brick">
               ← Newer
             </Link>
           ) : (
-            <span className="label text-dust-deep">← Newer</span>
+            <span className="label text-muted">← Newer</span>
           )}
 
-          <span className="timecode text-xs text-dust">
+          <span className="timecode text-xs text-body">
             {result.page} / {result.pageCount}
           </span>
 
           {result.page < result.pageCount ? (
-            <Link href={buildPageHref(result.page + 1)} className="label text-bone hover:text-signal">
+            <Link href={buildPageHref(result.page + 1)} className="label text-ink hover:text-brick">
               Older →
             </Link>
           ) : (
-            <span className="label text-dust-deep">Older →</span>
+            <span className="label text-muted">Older →</span>
           )}
         </nav>
       )}

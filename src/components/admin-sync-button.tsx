@@ -18,7 +18,7 @@ export function AdminSyncButton({ disabled }: { disabled?: boolean }) {
             setResult(await runSyncAction());
           })
         }
-        className="label bg-signal px-5 py-3.5 text-ink transition-opacity hover:opacity-90 disabled:opacity-40"
+        className="label bg-brick px-5 py-3.5 text-paper transition-opacity hover:opacity-90 disabled:opacity-40"
       >
         {pending ? "Syncing from YouTube…" : "Sync from YouTube"}
       </button>
@@ -26,7 +26,7 @@ export function AdminSyncButton({ disabled }: { disabled?: boolean }) {
       {result && (
         <p
           role="status"
-          className={`mt-4 text-sm ${result.ok ? "text-signal" : "text-peak"}`}
+          className={`mt-4 text-sm ${result.ok ? "text-brick" : "text-brick"}`}
         >
           {result.message}
         </p>

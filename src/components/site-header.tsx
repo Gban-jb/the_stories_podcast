@@ -37,7 +37,7 @@ export function SiteHeader() {
     <header
       className={`sticky top-0 z-50 transition-colors duration-500 ${
         scrolled || open
-          ? "border-b border-ink-edge bg-ink/85 backdrop-blur-md"
+          ? "border-b border-rule bg-paper/85 backdrop-blur-md"
           : "border-b border-transparent"
       }`}
     >
@@ -52,7 +52,7 @@ export function SiteHeader() {
           </span>
           {/* The recording lamp: the show is on air, and the dot says so. */}
           <span
-            className="lamp-pulse mb-0.5 size-1.5 rounded-full bg-peak"
+            className="lamp-pulse mb-0.5 size-1.5 rounded-full bg-brick"
             aria-hidden="true"
           />
         </Link>
@@ -65,8 +65,8 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`label transition-colors ${
-                  active ? "text-signal" : "text-dust hover:text-bone"
+                className={`text-[0.8125rem] transition-colors ${
+                  active ? "text-brick" : "text-body hover:text-ink"
                 }`}
               >
                 {item.label}
@@ -77,16 +77,17 @@ export function SiteHeader() {
             href={primaryChannel.href}
             target="_blank"
             rel="noreferrer"
-            className="label border border-ink-edge-strong px-4 py-2.5 text-bone transition-colors hover:border-signal hover:bg-signal hover:text-ink"
+            className="inline-flex items-center gap-2 rounded-[5px] border border-rule-strong px-4 py-2.5 text-[0.8125rem] font-medium text-ink transition-colors hover:border-brick hover:bg-brick hover:text-paper"
           >
-            Subscribe
+            Subscribe on YouTube
+            <span aria-hidden="true">&#8599;</span>
           </a>
         </nav>
 
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="label -mr-2 px-2 py-3 text-dust md:hidden"
+          className="label -mr-2 px-2 py-3 text-body md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
         >
@@ -97,7 +98,7 @@ export function SiteHeader() {
       {open && (
         <nav
           id="mobile-nav"
-          className="shell border-t border-ink-edge pb-8 md:hidden"
+          className="shell border-t border-rule pb-8 md:hidden"
           aria-label="Main"
         >
           <ul className="flex flex-col">
@@ -105,7 +106,7 @@ export function SiteHeader() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="block border-b border-ink-edge py-5 font-display text-3xl"
+                  className="block border-b border-rule py-5 font-display text-3xl"
                 >
                   {item.label}
                 </Link>
@@ -116,7 +117,7 @@ export function SiteHeader() {
             href={primaryChannel.href}
             target="_blank"
             rel="noreferrer"
-            className="label mt-6 block bg-signal px-5 py-4 text-center text-ink"
+            className="label mt-6 block bg-brick px-5 py-4 text-center text-paper"
           >
             Subscribe on {primaryChannel.label}
           </a>

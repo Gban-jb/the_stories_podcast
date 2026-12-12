@@ -18,11 +18,11 @@ export default async function SuggestAGuestPage() {
   return (
     <div className="pt-14 md:pt-20">
       <header className="shell">
-        <p className="label text-dust-deep">Suggest a guest</p>
+        <p className="label text-muted">Suggest a guest</p>
         <h1 className="mt-4 max-w-3xl text-title font-display">
           Someone you know has a story worth an hour.
         </h1>
-        <p className="mt-6 max-w-xl text-lede text-bone-dim">
+        <p className="mt-6 max-w-xl text-lede text-body">
           Most of our guests were suggested by someone else — a friend, a
           classmate, a cousin who wouldn&apos;t let it go. If that&apos;s you,
           this is the form.

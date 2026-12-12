@@ -1,26 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Archivo, IBM_Plex_Mono } from "next/font/google";
+import { Lora, Inter, IBM_Plex_Mono } from "next/font/google";
 import { site } from "@/lib/site";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 /**
- * Bodoni for titles — a didone reads like a film title card, which is what an
- * episode of this show is. Archivo carries the body text. Plex Mono is reserved
- * for timecode and labels, where a monospace is doing real work.
+ * Lora for titles and Inter for body, as the Figma specifies. Lora's italic
+ * is load-bearing here: it carries the second line of every display pair
+ * ("told at length.", "No interruptions.") in brick red. Plex Mono stays for
+ * labels and timecode, where a monospace is doing real work.
  */
-const bodoni = Bodoni_Moda({
+const lora = Lora({
   subsets: ["latin"],
-  variable: "--font-bodoni",
+  variable: "--font-lora",
   display: "swap",
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
 });
 
-const archivo = Archivo({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -60,12 +61,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bodoni.variable} ${archivo.variable} ${plexMono.variable}`}
+      className={`${lora.variable} ${inter.variable} ${plexMono.variable}`}
     >
       <body className="min-h-dvh antialiased">
         <a
           href="#main"
-          className="label sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:bg-signal focus:px-4 focus:py-3 focus:text-ink"
+          className="label sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:bg-brick focus:px-4 focus:py-3 focus:text-paper"
         >
           Skip to content
         </a>

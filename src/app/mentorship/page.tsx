@@ -18,11 +18,11 @@ export default async function MentorshipPage() {
   return (
     <div className="pt-14 md:pt-20">
       <header className="shell">
-        <p className="label text-dust-deep">Mentorship</p>
+        <p className="label text-muted">Mentorship</p>
         <h1 className="mt-4 max-w-3xl text-title font-display">
           Looking for mentorship from us?
         </h1>
-        <p className="mt-6 max-w-xl text-lede text-bone-dim">
+        <p className="mt-6 max-w-xl text-lede text-body">
           Book a free {mentorship.minutes}-minute call. Tell us where you are
           now, and we&apos;ll go from there.
         </p>

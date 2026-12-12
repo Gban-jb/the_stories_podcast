@@ -34,7 +34,7 @@ type Status =
   | { kind: "failed"; message: string };
 
 const input =
-  "mt-2.5 w-full border border-ink-edge-strong bg-ink-raised px-4 py-3.5 text-sm text-bone placeholder:text-dust-deep transition-colors focus:border-signal focus:outline-none";
+  "mt-2.5 w-full border border-rule-strong bg-paper-sunk px-4 py-3.5 text-sm text-ink placeholder:text-muted transition-colors focus:border-brick focus:outline-none";
 
 export function MentorshipForm() {
   const [values, setValues] = useState<Fields>(empty);
@@ -94,12 +94,12 @@ export function MentorshipForm() {
   if (status.kind === "booked") {
     return (
       <div className="mx-auto max-w-4xl">
-        <div className="border border-signal/30 bg-ink-raised p-7 md:p-9">
-          <p className="label text-signal">Step 2 of 2</p>
+        <div className="border border-brick/30 bg-paper-sunk p-7 md:p-9">
+          <p className="label text-brick">Step 2 of 2</p>
           <h2 className="mt-4 max-w-xl text-title font-display">
             Got your details. Now pick a time.
           </h2>
-          <p className="mt-4 max-w-lg text-dust">
+          <p className="mt-4 max-w-lg text-body">
             {mentorship.minutes} minutes, free, no preparation needed. Choose
             whatever slot suits you — your name and email are already filled in.
           </p>
@@ -109,7 +109,7 @@ export function MentorshipForm() {
           <CalendlyEmbed name={status.name} email={status.email} />
         </div>
 
-        <p className="mt-8 text-sm leading-relaxed text-dust-deep">
+        <p className="mt-8 text-sm leading-relaxed text-muted">
           Can&apos;t find a time that works? Your details are saved either way —
           we&apos;ll follow up.
           {mentorship.contactEmail && (
@@ -118,7 +118,7 @@ export function MentorshipForm() {
               Or reach us at{" "}
               <a
                 href={`mailto:${mentorship.contactEmail}`}
-                className="break-all text-signal underline underline-offset-4 hover:no-underline"
+                className="break-all text-brick underline underline-offset-4 hover:no-underline"
               >
                 {mentorship.contactEmail}
               </a>
@@ -136,7 +136,7 @@ export function MentorshipForm() {
     <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
       <form onSubmit={onSubmit} noValidate>
       <div className="mb-10 flex items-baseline gap-4">
-        <span className="timecode text-xs text-signal">01</span>
+        <span className="timecode text-xs text-brick">01</span>
         <h2 className="font-display text-2xl">Tell us about you</h2>
       </div>
 
@@ -150,7 +150,7 @@ export function MentorshipForm() {
 
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
-            <label htmlFor="m-firstName" className="label text-dust-deep">
+            <label htmlFor="m-firstName" className="label text-muted">
               First name
             </label>
             <input
@@ -162,11 +162,11 @@ export function MentorshipForm() {
               aria-invalid={Boolean(errors.firstName)}
               className={input}
             />
-            {errors.firstName && <p className="mt-2 text-xs text-peak">{errors.firstName}</p>}
+            {errors.firstName && <p className="mt-2 text-xs text-brick">{errors.firstName}</p>}
           </div>
 
           <div>
-            <label htmlFor="m-lastName" className="label text-dust-deep">
+            <label htmlFor="m-lastName" className="label text-muted">
               Last name
             </label>
             <input
@@ -178,11 +178,11 @@ export function MentorshipForm() {
               aria-invalid={Boolean(errors.lastName)}
               className={input}
             />
-            {errors.lastName && <p className="mt-2 text-xs text-peak">{errors.lastName}</p>}
+            {errors.lastName && <p className="mt-2 text-xs text-brick">{errors.lastName}</p>}
           </div>
 
           <div>
-            <label htmlFor="m-email" className="label text-dust-deep">
+            <label htmlFor="m-email" className="label text-muted">
               Email
             </label>
             <input
@@ -197,11 +197,11 @@ export function MentorshipForm() {
               aria-invalid={Boolean(errors.email)}
               className={input}
             />
-            {errors.email && <p className="mt-2 text-xs text-peak">{errors.email}</p>}
+            {errors.email && <p className="mt-2 text-xs text-brick">{errors.email}</p>}
           </div>
 
           <div>
-            <label htmlFor="m-gpa" className="label text-dust-deep">
+            <label htmlFor="m-gpa" className="label text-muted">
               GPA
             </label>
             <input
@@ -214,24 +214,24 @@ export function MentorshipForm() {
               aria-describedby="gpa-note"
               className={input}
             />
-            <p id="gpa-note" className="mt-2 text-xs text-dust-deep">
+            <p id="gpa-note" className="mt-2 text-xs text-muted">
               However your transcript writes it.
             </p>
-            {errors.gpa && <p className="mt-1 text-xs text-peak">{errors.gpa}</p>}
+            {errors.gpa && <p className="mt-1 text-xs text-brick">{errors.gpa}</p>}
           </div>
         </div>
 
         {/* --- Level --- */}
         <fieldset className="mt-12 border-none p-0">
-          <legend className="label text-dust-deep">What are you aiming for?</legend>
-          <div className="mt-4 grid gap-px border border-ink-edge bg-ink-edge sm:grid-cols-2">
+          <legend className="label text-muted">What are you aiming for?</legend>
+          <div className="mt-4 grid gap-px border border-rule bg-rule sm:grid-cols-2">
             {studyLevels.map((option) => {
               const active = values.level === option.value;
               return (
                 <label
                   key={option.value}
                   className={`flex cursor-pointer flex-col gap-1 p-5 transition-colors ${
-                    active ? "bg-ink-raised" : "bg-ink hover:bg-ink-raised"
+                    active ? "bg-paper-sunk" : "bg-paper hover:bg-paper-sunk"
                   }`}
                 >
                   <span className="flex items-center gap-3">
@@ -241,25 +241,25 @@ export function MentorshipForm() {
                       value={option.value}
                       checked={active}
                       onChange={(e) => set("level", e.target.value)}
-                      className="size-4 accent-[var(--color-signal)]"
+                      className="size-4 accent-[var(--color-brick)]"
                     />
                     <span
-                      className={`font-display text-xl ${active ? "text-signal" : "text-bone"}`}
+                      className={`font-display text-xl ${active ? "text-brick" : "text-ink"}`}
                     >
                       {option.label}
                     </span>
                   </span>
-                  <span className="pl-7 text-xs text-dust">{option.note}</span>
+                  <span className="pl-7 text-xs text-body">{option.note}</span>
                 </label>
               );
             })}
           </div>
-          {errors.level && <p className="mt-2 text-xs text-peak">{errors.level}</p>}
+          {errors.level && <p className="mt-2 text-xs text-brick">{errors.level}</p>}
         </fieldset>
 
         {/* --- Field --- */}
         <fieldset className="mt-12 border-none p-0">
-          <legend className="label text-dust-deep">In what field?</legend>
+          <legend className="label text-muted">In what field?</legend>
           <div className="mt-4 flex flex-wrap gap-2">
             {studyFields.map((option) => {
               const active = values.field === option.value;
@@ -268,8 +268,8 @@ export function MentorshipForm() {
                   key={option.value}
                   className={`label cursor-pointer border px-4 py-3 transition-colors ${
                     active
-                      ? "border-signal bg-signal text-ink"
-                      : "border-ink-edge-strong text-dust hover:border-signal hover:text-signal"
+                      ? "border-brick bg-brick text-paper"
+                      : "border-rule-strong text-body hover:border-brick hover:text-brick"
                   }`}
                 >
                   <input
@@ -285,11 +285,11 @@ export function MentorshipForm() {
               );
             })}
           </div>
-          {errors.field && <p className="mt-2 text-xs text-peak">{errors.field}</p>}
+          {errors.field && <p className="mt-2 text-xs text-brick">{errors.field}</p>}
 
           {values.field === "OTHER" && (
             <div className="mt-5">
-              <label htmlFor="m-fieldOther" className="label text-dust-deep">
+              <label htmlFor="m-fieldOther" className="label text-muted">
                 Which field?
               </label>
               <input
@@ -302,7 +302,7 @@ export function MentorshipForm() {
                 className={input}
               />
               {errors.fieldOther && (
-                <p className="mt-2 text-xs text-peak">{errors.fieldOther}</p>
+                <p className="mt-2 text-xs text-brick">{errors.fieldOther}</p>
               )}
             </div>
           )}
@@ -310,7 +310,7 @@ export function MentorshipForm() {
 
         {/* --- Anything else --- */}
         <div className="mt-12">
-          <label htmlFor="m-goals" className="label text-dust-deep">
+          <label htmlFor="m-goals" className="label text-muted">
             Anything we should know before the call? <span className="normal-case">(optional)</span>
           </label>
           <textarea
@@ -327,19 +327,19 @@ export function MentorshipForm() {
           <button
             type="submit"
             disabled={sending}
-            className="label bg-signal px-7 py-4 text-ink transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="label bg-brick px-7 py-4 text-paper transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {sending ? "Saving…" : "Continue to pick a time"}
           </button>
 
           {status.kind === "failed" && (
-            <p role="alert" className="text-sm text-peak">
+            <p role="alert" className="text-sm text-brick">
               {status.message}
             </p>
           )}
         </div>
 
-        <p className="mt-8 max-w-md text-xs leading-relaxed text-dust-deep">
+        <p className="mt-8 max-w-md text-xs leading-relaxed text-muted">
           We use your details to prepare for the call and nothing else. The next
           step is Calendly, where you pick the time.
         </p>
@@ -347,22 +347,22 @@ export function MentorshipForm() {
       </form>
 
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <div className="border border-ink-edge bg-ink-raised p-7">
-          <p className="label text-dust-deep">What the call is</p>
-          <ul className="mt-5 space-y-4 text-sm leading-relaxed text-bone-dim">
+        <div className="border border-rule bg-paper-sunk p-7">
+          <p className="label text-muted">What the call is</p>
+          <ul className="mt-5 space-y-4 text-sm leading-relaxed text-body">
             <li className="flex gap-3">
-              <span className="timecode shrink-0 text-cassette">01</span>
+              <span className="timecode shrink-0 text-muted">01</span>
               <span>{mentorship.minutes} minutes, free, by video. No preparation needed.</span>
             </li>
             <li className="flex gap-3">
-              <span className="timecode shrink-0 text-cassette">02</span>
+              <span className="timecode shrink-0 text-muted">02</span>
               <span>
                 We go through where you are — your grades, your field, what
                 you&apos;re aiming at.
               </span>
             </li>
             <li className="flex gap-3">
-              <span className="timecode shrink-0 text-cassette">03</span>
+              <span className="timecode shrink-0 text-muted">03</span>
               <span>
                 You leave with concrete next steps, and we say plainly if
                 we&apos;re not the right help.
@@ -370,17 +370,17 @@ export function MentorshipForm() {
             </li>
           </ul>
 
-          <p className="mt-7 border-t border-ink-edge pt-6 text-xs leading-relaxed text-dust-deep">
+          <p className="mt-7 border-t border-rule pt-6 text-xs leading-relaxed text-muted">
             The same people who make the show. We&apos;ve been through these
             applications ourselves, and so has every guest on it.
           </p>
 
           {mentorship.contactEmail && (
-            <p className="mt-5 text-xs leading-relaxed text-dust-deep">
+            <p className="mt-5 text-xs leading-relaxed text-muted">
               Rather just write?{" "}
               <a
                 href={`mailto:${mentorship.contactEmail}`}
-                className="break-all text-signal underline underline-offset-4 hover:no-underline"
+                className="break-all text-brick underline underline-offset-4 hover:no-underline"
               >
                 {mentorship.contactEmail}
               </a>

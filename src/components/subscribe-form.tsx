@@ -12,7 +12,15 @@ type State =
  * Email capture. Writes to the Subscriber table — wire it to a mail provider
  * when there's actually something to send.
  */
-export function SubscribeForm({ source = "site" }: { source?: string }) {
+export function SubscribeForm({
+  source = "site",
+  tone = "paper",
+}: {
+  source?: string;
+  /** `brick` for the newsletter band, where the form sits on #982F23. */
+  tone?: "paper" | "brick";
+}) {
+  const onBrick = tone === "brick";
   const [email, setEmail] = useState("");
   const [state, setState] = useState<State>({ status: "idle" });
 
@@ -47,7 +55,7 @@ export function SubscribeForm({ source = "site" }: { source?: string }) {
 
   if (state.status === "done") {
     return (
-      <p className="text-lede text-signal">
+      <p className={`text-lede ${onBrick ? "text-cream" : "text-brick"}`}>
         You&apos;re on the list. The next episode lands in your inbox.
       </p>
     );
@@ -55,8 +63,11 @@ export function SubscribeForm({ source = "site" }: { source?: string }) {
 
   return (
     <form onSubmit={onSubmit} className="max-w-md">
-      <label htmlFor="subscribe-email" className="label text-dust-deep">
-        Email
+      <label
+        htmlFor="subscribe-email"
+        className={`label ${onBrick ? "text-paper/70" : "text-muted"}`}
+      >
+        Email address
       </label>
       <div className="mt-3 flex flex-col gap-3 sm:flex-row">
         <input
@@ -72,24 +83,36 @@ export function SubscribeForm({ source = "site" }: { source?: string }) {
           placeholder="you@example.com"
           aria-describedby={state.status === "error" ? "subscribe-error" : undefined}
           aria-invalid={state.status === "error"}
-          className="min-w-0 flex-1 border border-ink-edge-strong bg-ink-raised px-4 py-3.5 text-sm text-bone placeholder:text-dust-deep focus:border-signal focus:outline-none"
+          className={`min-w-0 flex-1 rounded-[5px] border px-4 py-3.5 text-sm focus:outline-none ${
+            onBrick
+              ? "border-paper/25 bg-paper/10 text-cream placeholder:text-paper/50 focus:border-paper/60"
+              : "border-rule-strong bg-paper-sunk text-ink placeholder:text-muted focus:border-brick"
+          }`}
         />
         <button
           type="submit"
           disabled={state.status === "sending"}
-          className="label shrink-0 bg-signal px-6 py-3.5 text-ink transition-opacity hover:opacity-90 disabled:opacity-50"
+          className={`shrink-0 rounded-[5px] px-5 py-3.5 text-[0.8125rem] font-semibold transition-colors disabled:opacity-50 ${
+            onBrick
+              ? "bg-cream text-brick hover:bg-paper"
+              : "bg-brick text-paper hover:bg-brick-deep"
+          }`}
         >
-          {state.status === "sending" ? "Adding…" : "Notify me"}
+          {state.status === "sending" ? "Adding…" : "Notify me →"}
         </button>
       </div>
 
       {state.status === "error" && (
-        <p id="subscribe-error" role="alert" className="mt-3 text-sm text-peak">
+        <p
+          id="subscribe-error"
+          role="alert"
+          className={`mt-3 text-sm ${onBrick ? "text-cream" : "text-brick"}`}
+        >
           {state.message}
         </p>
       )}
-      <p className="mt-3 text-xs text-dust-deep">
-        One email per episode. Nothing else, and you can leave any time.
+      <p className={`mt-3 text-xs ${onBrick ? "text-paper/60" : "text-muted"}`}>
+        One email per episode. Unsubscribe anytime.
       </p>
     </form>
   );

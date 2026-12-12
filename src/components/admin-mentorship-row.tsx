@@ -18,14 +18,14 @@ export function AdminMentorshipRow({
       <input type="hidden" name="id" value={request.id} />
 
       <div>
-        <label htmlFor={`ms-${request.id}`} className="label text-dust-deep">
+        <label htmlFor={`ms-${request.id}`} className="label text-muted">
           Status
         </label>
         <select
           id={`ms-${request.id}`}
           name="status"
           defaultValue={request.status}
-          className="mt-2 border border-ink-edge-strong bg-ink px-3.5 py-3 text-sm text-bone focus:border-signal focus:outline-none"
+          className="mt-2 border border-rule-strong bg-paper px-3.5 py-3 text-sm text-ink focus:border-brick focus:outline-none"
         >
           <option value="NEW">New</option>
           <option value="REVIEWING">Reviewing</option>
@@ -36,7 +36,7 @@ export function AdminMentorshipRow({
       </div>
 
       <div className="min-w-[14rem] flex-1">
-        <label htmlFor={`mn-${request.id}`} className="label text-dust-deep">
+        <label htmlFor={`mn-${request.id}`} className="label text-muted">
           Private notes
         </label>
         <input
@@ -44,20 +44,20 @@ export function AdminMentorshipRow({
           name="notes"
           defaultValue={request.notes ?? ""}
           placeholder="Call booked for 14 Dec"
-          className="mt-2 w-full border border-ink-edge-strong bg-ink px-3.5 py-3 text-sm text-bone placeholder:text-dust-deep focus:border-signal focus:outline-none"
+          className="mt-2 w-full border border-rule-strong bg-paper px-3.5 py-3 text-sm text-ink placeholder:text-muted focus:border-brick focus:outline-none"
         />
       </div>
 
       <button
         type="submit"
         disabled={pending}
-        className="label border border-signal px-5 py-3 text-signal transition-colors hover:bg-signal hover:text-ink disabled:opacity-50"
+        className="label border border-brick px-5 py-3 text-brick transition-colors hover:bg-brick hover:text-paper disabled:opacity-50"
       >
         {pending ? "Saving…" : "Save"}
       </button>
 
       {state && (
-        <p role="status" className={`text-sm ${state.ok ? "text-signal" : "text-peak"}`}>
+        <p role="status" className={`text-sm ${state.ok ? "text-brick" : "text-brick"}`}>
           {state.message}
         </p>
       )}

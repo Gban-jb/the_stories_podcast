@@ -88,12 +88,12 @@ export default async function EpisodePage({ params }: Props) {
       />
 
       <header className="shell">
-        <Link href="/episodes" className="label text-dust transition-colors hover:text-signal">
+        <Link href="/episodes" className="label text-body transition-colors hover:text-brick">
           ← All episodes
         </Link>
 
-        <div className="label mt-8 flex flex-wrap items-center gap-3 text-dust-deep">
-          {number && <span className="text-signal">{number}</span>}
+        <div className="label mt-8 flex flex-wrap items-center gap-3 text-muted">
+          {number && <span className="text-brick">{number}</span>}
           {number && <span aria-hidden="true">·</span>}
           <span>{formatDate(episode.publishedAt)}</span>
           <span aria-hidden="true">·</span>
@@ -113,7 +113,7 @@ export default async function EpisodePage({ params }: Props) {
         <h1 className="mt-5 max-w-4xl text-title font-display">{episode.title}</h1>
 
         {episode.blurb && (
-          <p className="mt-6 max-w-2xl text-lede text-bone-dim">{episode.blurb}</p>
+          <p className="mt-6 max-w-2xl text-lede text-body">{episode.blurb}</p>
         )}
       </header>
 
@@ -130,16 +130,16 @@ export default async function EpisodePage({ params }: Props) {
 
           {episode.showNotes ? (
             <section className="mt-16">
-              <h2 className="label text-dust-deep">Show notes</h2>
+              <h2 className="label text-muted">Show notes</h2>
               <div
-                className="mt-5 max-w-prose text-bone-dim"
+                className="mt-5 max-w-prose text-body"
                 dangerouslySetInnerHTML={{ __html: renderNotes(episode.showNotes) }}
               />
             </section>
           ) : episode.description ? (
             <section className="mt-16">
-              <h2 className="label text-dust-deep">From YouTube</h2>
-              <p className="mt-5 max-w-prose whitespace-pre-line leading-relaxed text-dust">
+              <h2 className="label text-muted">From YouTube</h2>
+              <p className="mt-5 max-w-prose whitespace-pre-line leading-relaxed text-body">
                 {episode.description}
               </p>
             </section>
@@ -147,15 +147,15 @@ export default async function EpisodePage({ params }: Props) {
 
           {episode.transcript && (
             <section className="mt-16">
-              <details className="group border-t border-ink-edge pt-6">
-                <summary className="label flex cursor-pointer items-center justify-between text-dust transition-colors hover:text-signal">
+              <details className="group border-t border-rule pt-6">
+                <summary className="label flex cursor-pointer items-center justify-between text-body transition-colors hover:text-brick">
                   Full transcript
                   <span className="transition-transform group-open:rotate-45" aria-hidden="true">
                     +
                   </span>
                 </summary>
                 <div
-                  className="mt-6 max-w-prose text-sm text-dust"
+                  className="mt-6 max-w-prose text-sm text-body"
                   dangerouslySetInnerHTML={{ __html: renderTranscript(episode.transcript) }}
                 />
               </details>
@@ -166,13 +166,13 @@ export default async function EpisodePage({ params }: Props) {
         <aside className="space-y-12 lg:sticky lg:top-28 lg:self-start">
           {episode.guests.length > 0 && (
             <section>
-              <h2 className="label text-dust-deep">In this episode</h2>
+              <h2 className="label text-muted">In this episode</h2>
               <ul className="mt-4 space-y-5">
                 {episode.guests.map((guest) => (
                   <li key={guest.id}>
                     <p className="font-display text-xl">{guest.name}</p>
                     {guest.bio && (
-                      <p className="mt-1.5 text-sm leading-relaxed text-dust">{guest.bio}</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-body">{guest.bio}</p>
                     )}
                   </li>
                 ))}
@@ -182,13 +182,13 @@ export default async function EpisodePage({ params }: Props) {
 
           {episode.tags.length > 0 && (
             <section>
-              <h2 className="label text-dust-deep">Themes</h2>
+              <h2 className="label text-muted">Themes</h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {episode.tags.map((tag) => (
                   <Link
                     key={tag.slug}
                     href={`/episodes?tag=${tag.slug}`}
-                    className="label border border-ink-edge-strong px-3 py-2 text-dust transition-colors hover:border-signal hover:text-signal"
+                    className="label border border-rule-strong px-3 py-2 text-body transition-colors hover:border-brick hover:text-brick"
                   >
                     {tag.name}
                   </Link>
@@ -199,9 +199,9 @@ export default async function EpisodePage({ params }: Props) {
 
           <ShareLinks url={url} title={episode.title} />
 
-          <section className="border-t border-ink-edge pt-8">
+          <section className="border-t border-rule pt-8">
             <h2 className="font-display text-xl">Don&apos;t miss the next one</h2>
-            <p className="mt-2 text-sm text-dust">
+            <p className="mt-2 text-sm text-body">
               New episodes {site.cadence}, on {primaryChannel.label} first.
             </p>
             <div className="mt-5">
@@ -213,7 +213,7 @@ export default async function EpisodePage({ params }: Props) {
 
       {related.length > 0 && (
         <section className="shell mt-28">
-          <h2 className="label text-dust-deep">Related stories</h2>
+          <h2 className="label text-muted">Related stories</h2>
           <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((e) => (
               <EpisodeCard key={e.id} episode={e} />
@@ -223,35 +223,35 @@ export default async function EpisodePage({ params }: Props) {
       )}
 
       <nav
-        className="shell mt-24 grid gap-px border border-ink-edge bg-ink-edge sm:grid-cols-2"
+        className="shell mt-24 grid gap-px border border-rule bg-rule sm:grid-cols-2"
         aria-label="Nearby episodes"
       >
         {older ? (
-          <Link href={`/episodes/${older.slug}`} className="group bg-ink p-7 transition-colors hover:bg-ink-raised">
-            <span className="label text-dust-deep">← The one before</span>
-            <span className="mt-3 block font-display text-2xl transition-colors group-hover:text-signal">
+          <Link href={`/episodes/${older.slug}`} className="group bg-paper p-7 transition-colors hover:bg-paper-sunk">
+            <span className="label text-muted">← The one before</span>
+            <span className="mt-3 block font-display text-2xl transition-colors group-hover:text-brick">
               {older.title}
             </span>
           </Link>
         ) : (
-          <span className="bg-ink p-7">
-            <span className="label text-dust-deep">This is the first one</span>
+          <span className="bg-paper p-7">
+            <span className="label text-muted">This is the first one</span>
           </span>
         )}
 
         {newer ? (
           <Link
             href={`/episodes/${newer.slug}`}
-            className="group bg-ink p-7 text-right transition-colors hover:bg-ink-raised"
+            className="group bg-paper p-7 text-right transition-colors hover:bg-paper-sunk"
           >
-            <span className="label text-dust-deep">The one after →</span>
-            <span className="mt-3 block font-display text-2xl transition-colors group-hover:text-signal">
+            <span className="label text-muted">The one after →</span>
+            <span className="mt-3 block font-display text-2xl transition-colors group-hover:text-brick">
               {newer.title}
             </span>
           </Link>
         ) : (
-          <span className="bg-ink p-7 text-right">
-            <span className="label text-dust-deep">This is the latest</span>
+          <span className="bg-paper p-7 text-right">
+            <span className="label text-muted">This is the latest</span>
           </span>
         )}
       </nav>

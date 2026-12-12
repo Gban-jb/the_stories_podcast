@@ -25,14 +25,14 @@ export function AdminEpisodeForm({ episode }: { episode: Episode }) {
   );
 
   const field =
-    "mt-2 w-full border border-ink-edge-strong bg-ink px-3.5 py-3 text-sm text-bone focus:border-signal focus:outline-none";
+    "mt-2 w-full border border-rule-strong bg-paper px-3.5 py-3 text-sm text-ink focus:border-brick focus:outline-none";
 
   return (
     <form action={action} className="space-y-5">
       <input type="hidden" name="id" value={episode.id} />
 
       <div>
-        <label htmlFor={`blurb-${episode.id}`} className="label text-dust-deep">
+        <label htmlFor={`blurb-${episode.id}`} className="label text-muted">
           Blurb — one or two lines, shown on cards
         </label>
         <textarea
@@ -46,7 +46,7 @@ export function AdminEpisodeForm({ episode }: { episode: Episode }) {
       </div>
 
       <div>
-        <label htmlFor={`notes-${episode.id}`} className="label text-dust-deep">
+        <label htmlFor={`notes-${episode.id}`} className="label text-muted">
           Show notes — Markdown: ## headings, - bullets, **bold**, [links](https://…)
         </label>
         <textarea
@@ -59,7 +59,7 @@ export function AdminEpisodeForm({ episode }: { episode: Episode }) {
       </div>
 
       <div>
-        <label htmlFor={`transcript-${episode.id}`} className="label text-dust-deep">
+        <label htmlFor={`transcript-${episode.id}`} className="label text-muted">
           Transcript — plain text, blank line between paragraphs
         </label>
         <textarea
@@ -73,7 +73,7 @@ export function AdminEpisodeForm({ episode }: { episode: Episode }) {
 
       <div className="flex flex-wrap items-end gap-6">
         <div>
-          <label htmlFor={`status-${episode.id}`} className="label text-dust-deep">
+          <label htmlFor={`status-${episode.id}`} className="label text-muted">
             Status
           </label>
           <select
@@ -93,22 +93,22 @@ export function AdminEpisodeForm({ episode }: { episode: Episode }) {
             type="checkbox"
             name="featured"
             defaultChecked={episode.featured}
-            className="size-4 accent-[var(--color-signal)]"
+            className="size-4 accent-[var(--color-brick)]"
           />
-          <span className="label text-dust">Feature on the home page</span>
+          <span className="label text-body">Feature on the home page</span>
         </label>
 
         <button
           type="submit"
           disabled={pending}
-          className="label ml-auto border border-signal px-5 py-3 text-signal transition-colors hover:bg-signal hover:text-ink disabled:opacity-50"
+          className="label ml-auto border border-brick px-5 py-3 text-brick transition-colors hover:bg-brick hover:text-paper disabled:opacity-50"
         >
           {pending ? "Saving…" : "Save"}
         </button>
       </div>
 
       {state && (
-        <p role="status" className={`text-sm ${state.ok ? "text-signal" : "text-peak"}`}>
+        <p role="status" className={`text-sm ${state.ok ? "text-brick" : "text-brick"}`}>
           {state.message}
         </p>
       )}

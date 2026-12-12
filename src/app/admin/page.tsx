@@ -25,13 +25,13 @@ export default async function AdminPage() {
   if (!adminConfigured) {
     return (
       <div className="shell py-24">
-        <p className="label text-peak">Admin is off</p>
+        <p className="label text-brick">Admin is off</p>
         <h1 className="mt-4 max-w-2xl text-title font-display">
           Set a password to turn the admin on.
         </h1>
-        <p className="mt-6 max-w-xl text-dust">
-          Add <code className="timecode text-cassette">ADMIN_PASSWORD</code> and{" "}
-          <code className="timecode text-cassette">ADMIN_SESSION_SECRET</code> to your
+        <p className="mt-6 max-w-xl text-body">
+          Add <code className="timecode text-muted">ADMIN_PASSWORD</code> and{" "}
+          <code className="timecode text-muted">ADMIN_SESSION_SECRET</code> to your
           environment, then reload. Until both are set there is no way to sign in,
           which is why this page can be reached without one.
         </p>
@@ -90,20 +90,20 @@ export default async function AdminPage() {
     <div className="shell py-14">
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div>
-          <p className="label text-dust-deep">Admin</p>
+          <p className="label text-muted">Admin</p>
           <h1 className="mt-3 font-display text-4xl">The desk</h1>
         </div>
         <form action={signOutAction}>
           <button
             type="submit"
-            className="label border border-ink-edge-strong px-4 py-3 text-dust transition-colors hover:border-peak hover:text-peak"
+            className="label border border-rule-strong px-4 py-3 text-body transition-colors hover:border-brick hover:text-brick"
           >
             Sign out
           </button>
         </form>
       </div>
 
-      <dl className="mt-10 grid gap-px border border-ink-edge bg-ink-edge sm:grid-cols-6">
+      <dl className="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-6">
         {[
           { label: "Published", value: countFor("PUBLISHED") },
           { label: "Draft", value: countFor("DRAFT") },
@@ -112,23 +112,23 @@ export default async function AdminPage() {
           { label: "New suggestions", value: newSuggestions },
           { label: "Mentorship", value: newMentorships },
         ].map((stat) => (
-          <div key={stat.label} className="bg-ink p-6">
-            <dt className="label text-dust-deep">{stat.label}</dt>
-            <dd className="mt-2 font-display text-3xl text-signal">{stat.value}</dd>
+          <div key={stat.label} className="bg-paper p-6">
+            <dt className="label text-muted">{stat.label}</dt>
+            <dd className="mt-2 font-display text-3xl text-brick">{stat.value}</dd>
           </div>
         ))}
       </dl>
 
-      <section className="mt-14 border border-ink-edge p-7">
+      <section className="mt-14 border border-rule p-7">
         <h2 className="font-display text-2xl">Mirror the channel</h2>
-        <p className="mt-3 max-w-2xl text-sm text-dust">
+        <p className="mt-3 max-w-2xl text-sm text-body">
           A sync pulls titles, stills, runtimes, stats and chapter timestamps from
           YouTube. Blurbs, show notes, transcripts and the featured flag are
           written here and a sync never overwrites them.
         </p>
 
         {!youtubeConfigured && (
-          <p className="mt-5 text-sm text-peak">
+          <p className="mt-5 text-sm text-brick">
             <code className="timecode">YOUTUBE_API_KEY</code> and{" "}
             <code className="timecode">YOUTUBE_CHANNEL_ID</code> aren&apos;t set, so sync
             is unavailable.
@@ -140,9 +140,9 @@ export default async function AdminPage() {
         </div>
 
         {lastRun && (
-          <p className="mt-6 text-xs text-dust-deep">
+          <p className="mt-6 text-xs text-muted">
             Last run {formatDate(lastRun.startedAt)} ·{" "}
-            <span className={lastRun.status === "error" ? "text-peak" : "text-cassette"}>
+            <span className={lastRun.status === "error" ? "text-brick" : "text-muted"}>
               {lastRun.status}
             </span>
             {lastRun.status === "ok" &&
@@ -154,77 +154,77 @@ export default async function AdminPage() {
 
       <section className="mt-14">
         <h2 className="font-display text-2xl">Mentorship requests</h2>
-        <p className="mt-2 text-sm text-dust">
+        <p className="mt-2 text-sm text-body">
           Sent from /mentorship. Each one also went to Google Forms when that&apos;s
           configured — a failure there is shown on the row.
         </p>
 
         {mentorships.length === 0 ? (
-          <p className="mt-8 text-dust">No requests yet.</p>
+          <p className="mt-8 text-body">No requests yet.</p>
         ) : (
           <ul className="mt-8 space-y-px">
             {mentorships.map((m) => (
-              <li key={m.id} className="border border-ink-edge bg-ink-raised">
+              <li key={m.id} className="border border-rule bg-paper-sunk">
                 <details className="group">
-                  <summary className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-2 p-5 hover:bg-ink">
+                  <summary className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-2 p-5 hover:bg-paper">
                     <span className="min-w-0 flex-1 truncate font-display text-lg">
                       {m.firstName} {m.lastName}
                     </span>
-                    <span className="label shrink-0 text-cassette">
+                    <span className="label shrink-0 text-muted">
                       {levelLabel(m.level)}
                     </span>
-                    <span className="label shrink-0 text-dust">
+                    <span className="label shrink-0 text-body">
                       {fieldLabel(m.field, m.fieldOther)}
                     </span>
                     <span
                       className={`label shrink-0 ${
-                        m.status === "NEW" ? "text-signal" : "text-dust-deep"
+                        m.status === "NEW" ? "text-brick" : "text-muted"
                       }`}
                     >
                       {m.status.replace("_", " ").toLowerCase()}
                     </span>
                     {m.forwardError && (
-                      <span className="label shrink-0 text-peak" title={m.forwardError}>
+                      <span className="label shrink-0 text-brick" title={m.forwardError}>
                         not in google
                       </span>
                     )}
-                    <span className="timecode shrink-0 text-xs text-dust-deep">
+                    <span className="timecode shrink-0 text-xs text-muted">
                       {formatDate(m.createdAt)}
                     </span>
                     <span
-                      className="shrink-0 text-dust transition-transform group-open:rotate-45"
+                      className="shrink-0 text-body transition-transform group-open:rotate-45"
                       aria-hidden="true"
                     >
                       +
                     </span>
                   </summary>
 
-                  <div className="space-y-6 border-t border-ink-edge p-5">
+                  <div className="space-y-6 border-t border-rule p-5">
                     <dl className="grid gap-4 sm:grid-cols-3">
                       <div>
-                        <dt className="label text-dust-deep">Email</dt>
+                        <dt className="label text-muted">Email</dt>
                         <dd className="mt-1.5 text-sm break-words">
                           <a
                             href={`mailto:${m.email}`}
-                            className="text-signal underline underline-offset-4"
+                            className="text-brick underline underline-offset-4"
                           >
                             {m.email}
                           </a>
                         </dd>
                       </div>
                       <div>
-                        <dt className="label text-dust-deep">GPA</dt>
-                        <dd className="mt-1.5 text-sm text-bone-dim">{m.gpa}</dd>
+                        <dt className="label text-muted">GPA</dt>
+                        <dd className="mt-1.5 text-sm text-body">{m.gpa}</dd>
                       </div>
                       <div>
-                        <dt className="label text-dust-deep">In Google Forms</dt>
+                        <dt className="label text-muted">In Google Forms</dt>
                         <dd className="mt-1.5 text-sm">
                           {m.forwardedAt ? (
-                            <span className="text-cassette">
+                            <span className="text-muted">
                               yes, {formatDate(m.forwardedAt)}
                             </span>
                           ) : (
-                            <span className="text-peak">
+                            <span className="text-brick">
                               no — {m.forwardError ?? "not attempted"}
                             </span>
                           )}
@@ -234,8 +234,8 @@ export default async function AdminPage() {
 
                     {m.goals && (
                       <div>
-                        <p className="label text-dust-deep">What they said</p>
-                        <p className="mt-2 max-w-prose text-sm leading-relaxed whitespace-pre-line text-bone-dim">
+                        <p className="label text-muted">What they said</p>
+                        <p className="mt-2 max-w-prose text-sm leading-relaxed whitespace-pre-line text-body">
                           {m.goals}
                         </p>
                       </div>
@@ -252,45 +252,45 @@ export default async function AdminPage() {
 
       <section className="mt-14">
         <h2 className="font-display text-2xl">Guest suggestions</h2>
-        <p className="mt-2 text-sm text-dust">
+        <p className="mt-2 text-sm text-body">
           Sent from /suggest-a-guest. These hold other people&apos;s contact
           details — treat them accordingly.
         </p>
 
         {suggestions.length === 0 ? (
-          <p className="mt-8 text-dust">Nothing suggested yet.</p>
+          <p className="mt-8 text-body">Nothing suggested yet.</p>
         ) : (
           <ul className="mt-8 space-y-px">
             {suggestions.map((s) => (
-              <li key={s.id} className="border border-ink-edge bg-ink-raised">
+              <li key={s.id} className="border border-rule bg-paper-sunk">
                 <details className="group">
-                  <summary className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-2 p-5 hover:bg-ink">
+                  <summary className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-2 p-5 hover:bg-paper">
                     <span className="min-w-0 flex-1 truncate font-display text-lg">
                       {s.firstName} {s.lastName}
                     </span>
                     <span
                       className={`label shrink-0 ${
                         s.status === "NEW"
-                          ? "text-signal"
+                          ? "text-brick"
                           : s.status === "DECLINED"
-                            ? "text-dust-deep"
-                            : "text-cassette"
+                            ? "text-muted"
+                            : "text-muted"
                       }`}
                     >
                       {s.status.toLowerCase()}
                     </span>
-                    <span className="timecode shrink-0 text-xs text-dust-deep">
+                    <span className="timecode shrink-0 text-xs text-muted">
                       {formatDate(s.createdAt)}
                     </span>
                     <span
-                      className="shrink-0 text-dust transition-transform group-open:rotate-45"
+                      className="shrink-0 text-body transition-transform group-open:rotate-45"
                       aria-hidden="true"
                     >
                       +
                     </span>
                   </summary>
 
-                  <div className="space-y-6 border-t border-ink-edge p-5">
+                  <div className="space-y-6 border-t border-rule p-5">
                     <dl className="grid gap-4 sm:grid-cols-2">
                       {[
                         { label: "Email", value: s.email, href: s.email ? `mailto:${s.email}` : null },
@@ -299,7 +299,7 @@ export default async function AdminPage() {
                         { label: "Elsewhere", value: s.otherSocial, href: s.otherSocial },
                       ].map((item) => (
                         <div key={item.label}>
-                          <dt className="label text-dust-deep">{item.label}</dt>
+                          <dt className="label text-muted">{item.label}</dt>
                           <dd className="mt-1.5 text-sm break-words">
                             {item.value ? (
                               item.href && /^(https?:|mailto:|tel:)/.test(item.href) ? (
@@ -307,15 +307,15 @@ export default async function AdminPage() {
                                   href={item.href}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="text-signal underline underline-offset-4"
+                                  className="text-brick underline underline-offset-4"
                                 >
                                   {item.value}
                                 </a>
                               ) : (
-                                <span className="text-bone-dim">{item.value}</span>
+                                <span className="text-body">{item.value}</span>
                               )
                             ) : (
-                              <span className="text-dust-deep">—</span>
+                              <span className="text-muted">—</span>
                             )}
                           </dd>
                         </div>
@@ -323,8 +323,8 @@ export default async function AdminPage() {
                     </dl>
 
                     <div>
-                      <p className="label text-dust-deep">Their story</p>
-                      <p className="mt-2 max-w-prose text-sm leading-relaxed whitespace-pre-line text-bone-dim">
+                      <p className="label text-muted">Their story</p>
+                      <p className="mt-2 max-w-prose text-sm leading-relaxed whitespace-pre-line text-body">
                         {s.about}
                       </p>
                     </div>
@@ -340,21 +340,21 @@ export default async function AdminPage() {
 
       <section className="mt-14">
         <h2 className="font-display text-2xl">Episodes</h2>
-        <p className="mt-2 text-sm text-dust">
+        <p className="mt-2 text-sm text-body">
           The 30 most recent. Expand one to write its notes.
         </p>
 
         {episodes.length === 0 ? (
-          <p className="mt-8 text-dust">
+          <p className="mt-8 text-body">
             Nothing here yet — run a sync above.
           </p>
         ) : (
           <ul className="mt-8 space-y-px">
             {episodes.map((episode) => (
-              <li key={episode.id} className="border border-ink-edge bg-ink-raised">
+              <li key={episode.id} className="border border-rule bg-paper-sunk">
                 <details className="group">
-                  <summary className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-2 p-5 hover:bg-ink">
-                    <span className="timecode shrink-0 text-xs text-signal-deep">
+                  <summary className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-2 p-5 hover:bg-paper">
+                    <span className="timecode shrink-0 text-xs text-brick-deep">
                       {formatEpisodeNumber(episode.number) ?? "—"}
                     </span>
                     <span className="min-w-0 flex-1 truncate font-display text-lg">
@@ -362,30 +362,30 @@ export default async function AdminPage() {
                     </span>
 
                     {episode.featured && (
-                      <span className="label shrink-0 text-signal">Featured</span>
+                      <span className="label shrink-0 text-brick">Featured</span>
                     )}
                     <span
                       className={`label shrink-0 ${
-                        episode.status === "PUBLISHED" ? "text-cassette" : "text-peak"
+                        episode.status === "PUBLISHED" ? "text-muted" : "text-brick"
                       }`}
                     >
                       {episode.status.toLowerCase()}
                     </span>
-                    <span className="timecode shrink-0 text-xs text-dust-deep">
+                    <span className="timecode shrink-0 text-xs text-muted">
                       {formatDuration(episode.durationSeconds)}
                     </span>
                     <span
-                      className="shrink-0 text-dust transition-transform group-open:rotate-45"
+                      className="shrink-0 text-body transition-transform group-open:rotate-45"
                       aria-hidden="true"
                     >
                       +
                     </span>
                   </summary>
 
-                  <div className="border-t border-ink-edge p-5">
+                  <div className="border-t border-rule p-5">
                     <Link
                       href={`/episodes/${episode.slug}`}
-                      className="label text-dust transition-colors hover:text-signal"
+                      className="label text-body transition-colors hover:text-brick"
                     >
                       View on the site ↗
                     </Link>
