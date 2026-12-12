@@ -29,15 +29,15 @@ export type Channel = {
 };
 
 /**
- * The show's channels. Replace the placeholder handles with the real ones —
- * every link here is rendered on /listen and in the footer.
+ * The show's channels. Every link here is rendered on /listen and in the
+ * footer, and `primary` decides where the Subscribe button in the header goes.
  */
 export const channels: Channel[] = [
   {
     id: "youtube",
     label: "YouTube",
     note: "Every episode, filmed, in full.",
-    href: "https://www.youtube.com/@your-handle",
+    href: "https://www.youtube.com/@studentssuccessstories",
     icon: "youtube",
     primary: true,
   },
@@ -45,28 +45,28 @@ export const channels: Channel[] = [
     id: "instagram",
     label: "Instagram",
     note: "Clips and stills between episodes.",
-    href: "https://www.instagram.com/your-handle",
+    href: "https://www.instagram.com/the_stories_podcast_/",
     icon: "instagram",
   },
   {
     id: "tiktok",
     label: "TikTok",
     note: "The moments that travel on their own.",
-    href: "https://www.tiktok.com/@your-handle",
+    href: "https://www.tiktok.com/@the.stories04",
     icon: "tiktok",
   },
   {
     id: "facebook",
     label: "Facebook",
     note: "Episode threads and listener replies.",
-    href: "https://www.facebook.com/your-handle",
+    href: "https://www.facebook.com/profile.php?id=61595019447067",
     icon: "facebook",
   },
   {
     id: "linkedin",
     label: "LinkedIn",
     note: "Notes on how the show gets made.",
-    href: "https://www.linkedin.com/company/your-handle",
+    href: "https://www.linkedin.com/company/the-stories-podcast/",
     icon: "linkedin",
   },
 ];
