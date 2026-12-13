@@ -24,12 +24,13 @@
 
   /* Ink */
   --color-ink: #211a19; /* (figma) display headings */
-  --color-body: #61544b; /* (figma) body copy */
-  --color-muted: #8a7c71; /* derived: metadata, quieter than body */
+  --color-body: #51463c; /* body copy. A step darker than the Figma's
+     #61544b, which read washed out at 17px on paper. */
+  --color-muted: #786a5e; /* derived: metadata, quieter than body */
 
   /* Rules */
-  --color-rule: #e4d9cb; /* derived: hairline on paper */
-  --color-rule-strong: #d2c3b1; /* derived: input and button borders */
+  --color-rule: #dbcdbb; /* derived: hairline on paper */
+  --color-rule-strong: #b3a391; /* derived: input and button borders */
   --color-rule-dark: #56423d; /* (figma) hairline inside a dark band */
 
   /* Accent — one red, used for anything live or actionable and nothing else */
@@ -47,9 +48,9 @@
     heading 55/69 at -3%, body Inter 17/27, label Plex Mono 11/15 at +5%.
     The two display sizes are clamped so they hold up below 1440.
   */
-  --text-display: clamp(2.75rem, 7vw, 6.25rem);
+  --text-display: clamp(2.5rem, 6.2vw, 5.75rem);
   --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.04em;
+  --text-display--letter-spacing: -0.035em;
   --text-title: clamp(1.875rem, 3.8vw, 3.4375rem);
   --text-title--line-height: 1.25;
   --text-title--letter-spacing: -0.03em;
@@ -57,7 +58,7 @@
   --text-lede--line-height: 1.6;
   --text-label: 0.6875rem;
   --text-label--line-height: 1.35;
-  --text-label--letter-spacing: 0.05em;
+  --text-label--letter-spacing: 0.08em;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -97,17 +98,25 @@
   }
 
   /*
-    Lora is set at Regular throughout, as the Figma has it — the weight comes
-    from the size, not the stroke. Headings default to ink because most sit on
-    paper; the three dark bands set their own colour on the heading itself.
+    The Figma set Lora at Regular everywhere and let size carry the weight.
+    On a full page that read thin — the headings had no more presence than
+    the body around them. SemiBold keeps Lora's shape and gives the page a
+    spine. Headings default to ink because most sit on paper; the dark bands
+    set their own colour on the heading itself.
   */
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     color: var(--color-ink);
     letter-spacing: -0.03em;
+  }
+
+  strong,
+  b {
+    font-weight: 600;
+    color: var(--color-ink);
   }
 
   ::selection {
@@ -127,13 +136,18 @@
   }
 }
 
+/*
+  Labels carry the structure of every page — section markers, nav, metadata.
+  At Medium they disappeared next to the headings; at Bold with wider tracking
+  they hold their own and the uppercase reads as deliberate rather than small.
+*/
 @utility label {
   font-family: var(--font-mono);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
   letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 /* Timecode is data: it gets the mono face and the cool cassette tone. */

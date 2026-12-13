@@ -104,7 +104,7 @@ export function SiteHeader() {
           className="flex items-baseline gap-2.5"
           aria-label={`${site.name} home`}
         >
-          <span className="font-display text-2xl leading-none tracking-tight text-ink">
+          <span className="font-display text-2xl leading-none font-semibold tracking-tight text-ink">
             {site.shortName}
           </span>
           {/* The recording lamp: the show is on air, and the dot says so. */}
@@ -144,7 +144,7 @@ export function SiteHeader() {
 
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-1.5 left-0 h-[2px] bg-brick transition-[transform,width,opacity] duration-[420ms] ease-out-soft"
+              className="pointer-events-none absolute -bottom-1.5 left-0 h-[3px] rounded-full bg-brick transition-[transform,width,opacity] duration-[420ms] ease-out-soft"
               style={{
                 transform: `translateX(${bar.left}px)`,
                 width: `${bar.width}px`,
@@ -158,7 +158,7 @@ export function SiteHeader() {
             target="_blank"
             rel="noreferrer"
             aria-label={`Subscribe on ${primaryChannel.label}`}
-            className="inline-flex items-center gap-2 rounded-full bg-brick py-2.5 pr-5 pl-4 text-[0.8125rem] font-medium text-paper transition-colors duration-300 hover:bg-brick-deep"
+            className="inline-flex items-center gap-2 rounded-full bg-brick py-2.5 pr-5 pl-4 text-[0.8125rem] font-bold text-paper transition-colors duration-300 hover:bg-brick-deep"
           >
             <ChannelIcon icon={primaryChannel.icon} className="size-4" />
             Subscribe
@@ -175,13 +175,13 @@ export function SiteHeader() {
         >
           <span className="relative block h-2.5 w-6" aria-hidden="true">
             <span
-              className={`absolute left-0 block h-px w-full bg-ink transition-transform duration-300 ease-out-soft ${
-                open ? "top-[5px] rotate-45" : "top-0"
+              className={`absolute left-0 block h-0.5 w-full rounded-full bg-ink transition-transform duration-300 ease-out-soft ${
+                open ? "top-[4px] rotate-45" : "top-0"
               }`}
             />
             <span
-              className={`absolute left-0 block h-px w-full bg-ink transition-transform duration-300 ease-out-soft ${
-                open ? "top-[5px] -rotate-45" : "top-[9px]"
+              className={`absolute left-0 block h-0.5 w-full rounded-full bg-ink transition-transform duration-300 ease-out-soft ${
+                open ? "top-[4px] -rotate-45" : "top-[9px]"
               }`}
             />
           </span>
@@ -218,7 +218,7 @@ export function SiteHeader() {
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span
-                        className={`font-display text-3xl ${
+                        className={`font-display text-3xl font-semibold ${
                           active ? "text-brick" : "text-ink"
                         }`}
                       >
@@ -235,7 +235,7 @@ export function SiteHeader() {
             href={primaryChannel.href}
             target="_blank"
             rel="noreferrer"
-            className="mt-7 flex items-center justify-center gap-2.5 rounded-full bg-brick px-5 py-4 text-sm font-medium text-paper"
+            className="mt-7 flex items-center justify-center gap-2.5 rounded-full bg-brick px-5 py-4 text-sm font-bold text-paper"
           >
             <ChannelIcon icon={primaryChannel.icon} className="size-4" />
             Subscribe on {primaryChannel.label}
@@ -251,7 +251,7 @@ export function SiteHeader() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={c.label}
-                    className="flex size-10 items-center justify-center rounded-full border border-rule-strong text-body transition-colors hover:border-brick hover:text-brick"
+                    className="flex size-10 items-center justify-center rounded-full border-2 border-rule-strong text-ink transition-colors hover:border-brick hover:text-brick"
                   >
                     <ChannelIcon icon={c.icon} className="size-4" />
                   </a>

@@ -1,5 +1,6 @@
 import { db } from "./db";
 import type { Prisma } from "@/generated/prisma/client";
+import { MIN_EPISODES_PER_TOPIC } from "./topics";
 
 /** Cards and lists never need the transcript; it's the largest column by far. */
 const cardSelect = {
@@ -75,19 +76,33 @@ export async function searchEpisodes(options: SearchOptions = {}) {
   const perPage = Math.min(Math.max(options.perPage ?? 12, 1), 48);
   const page = Math.max(options.page ?? 1, 1);
   const q = options.query?.trim();
+  // Cap the term count so a pasted paragraph can't build a huge query.
+  const terms = q ? q.split(/\s+/).filter(Boolean).slice(0, 8) : [];
 
   const where: Prisma.EpisodeWhereInput = {
     ...visible,
     ...(options.tag ? { tags: { some: { slug: options.tag } } } : {}),
-    ...(q
+    /**
+     * Every word has to land somewhere, but not all in the same field — so
+     * "korea scholarship" finds the episode whose title says Korea and whose
+     * notes say scholarship. Matching the whole phrase, as this used to,
+     * meant any two-word search returned nothing.
+     */
+    ...(terms.length
       ? {
-          OR: [
-            { title: { contains: q, mode: "insensitive" } },
-            { blurb: { contains: q, mode: "insensitive" } },
-            { description: { contains: q, mode: "insensitive" } },
-            { transcript: { contains: q, mode: "insensitive" } },
-            { guests: { some: { name: { contains: q, mode: "insensitive" } } } },
-          ],
+          AND: terms.map((term) => ({
+            OR: [
+              { title: { contains: term, mode: "insensitive" as const } },
+              { blurb: { contains: term, mode: "insensitive" as const } },
+              { description: { contains: term, mode: "insensitive" as const } },
+              { transcript: { contains: term, mode: "insensitive" as const } },
+              {
+                guests: {
+                  some: { name: { contains: term, mode: "insensitive" as const } },
+                },
+              },
+            ],
+          })),
         }
       : {}),
   };
@@ -161,8 +176,16 @@ export async function getRelatedEpisodes(
   });
 }
 
+/**
+ * Topics for the archive's filter bar, commonest first.
+ *
+ * A topic that matches a single episode is filtered out: clicking it can only
+ * ever narrow eleven episodes to one, which is what the bar used to do for
+ * every chip it had. Counting is done here rather than in the query because
+ * Prisma cannot filter on a relation count, and the list is short.
+ */
 export async function getAllTags() {
-  return db.tag.findMany({
+  const tags = await db.tag.findMany({
     where: { episodes: { some: visible } },
     orderBy: { name: "asc" },
     select: {
@@ -171,6 +194,13 @@ export async function getAllTags() {
       _count: { select: { episodes: true } },
     },
   });
+
+  return tags
+    .filter((t) => t._count.episodes >= MIN_EPISODES_PER_TOPIC)
+    .sort(
+      (a, b) =>
+        b._count.episodes - a._count.episodes || a.name.localeCompare(b.name),
+    );
 }
 
 /** Runtimes newest→oldest, which is what the waveform dividers are drawn from. */

@@ -8,7 +8,7 @@ import { NoEpisodes } from "@/components/empty-state";
 
 export const metadata: Metadata = {
   title: "Episodes",
-  description: "Every episode, searchable by title, show notes and transcript.",
+  description: "Every episode, searchable by title, guest and show notes.",
 };
 
 export const revalidate = 600;
@@ -53,7 +53,7 @@ export default async function EpisodesPage({
       <div className="shell">
         <p className="label text-muted">Every episode</p>
         <h1 className="mt-4 max-w-3xl text-title font-display">
-          The whole archive, searchable down to the transcript.
+          Every episode, in one place.
         </h1>
         <WaveformDivider runtimes={runtimes} className="mt-10" />
       </div>
@@ -73,7 +73,7 @@ export default async function EpisodesPage({
 
       {result.total === 0 ? (
         <div className="shell py-20">
-          <h2 className="max-w-lg font-display text-2xl">
+          <h2 className="max-w-lg font-display text-3xl">
             Nothing matched that.
           </h2>
           <p className="mt-4 max-w-md text-body">
@@ -81,7 +81,7 @@ export default async function EpisodesPage({
           </p>
           <Link
             href="/episodes"
-            className="label mt-7 inline-block border border-rule-strong px-5 py-3 text-ink transition-colors hover:border-brick hover:text-brick"
+            className="label mt-7 inline-block rounded-md border-2 border-rule-strong px-5 py-3.5 text-ink transition-colors hover:border-brick hover:bg-brick hover:text-paper"
           >
             Clear filters
           </Link>

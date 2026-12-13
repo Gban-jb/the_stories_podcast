@@ -36,10 +36,10 @@ export function SiteFooter() {
     <footer className="relative overflow-hidden bg-dark">
       <div className="shell relative z-10 grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:py-20">
         <div>
-          <p className="font-display text-[2.125rem] leading-none tracking-[-0.03em] text-cream">
+          <p className="font-display text-[2.125rem] leading-none font-semibold tracking-[-0.03em] text-cream">
             {site.shortName}.
           </p>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/60">
             {site.tagline} New episodes {site.cadence}.
           </p>
         </div>
@@ -51,13 +51,13 @@ export function SiteFooter() {
               {group.links.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="group inline-block">
-                    <span className="text-paper/70 transition-colors duration-300 group-hover:text-cream">
+                    <span className="font-medium text-paper/85 transition-colors duration-300 group-hover:text-cream">
                       {l.label}
                     </span>
                     {/* The same bar as the header's playhead, wiping in. */}
                     <span
                       aria-hidden="true"
-                      className="mt-1 block h-px origin-left scale-x-0 bg-ember transition-transform duration-300 ease-out-soft group-hover:scale-x-100"
+                      className="mt-1 block h-0.5 origin-left scale-x-0 rounded-full bg-ember transition-transform duration-300 ease-out-soft group-hover:scale-x-100"
                     />
                   </Link>
                 </li>
@@ -76,7 +76,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={c.label}
-                className="flex size-9 items-center justify-center rounded-full border border-rule-dark text-paper/70 transition-colors duration-300 hover:border-ember hover:bg-ember hover:text-dark"
+                className="flex size-9 items-center justify-center rounded-full border-2 border-rule-dark text-paper/80 transition-colors duration-300 hover:border-ember hover:bg-ember hover:text-dark"
               >
                 <ChannelIcon icon={c.icon} className="size-4" />
               </a>

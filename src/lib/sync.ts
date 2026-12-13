@@ -1,6 +1,6 @@
 import { db } from "./db";
 import { fetchChannelVideos, type YouTubeVideo } from "./youtube";
-import { slugify } from "./format";
+import { deriveTopics } from "./topics";
 
 /**
  * Videos shorter than this are Shorts and promo clips, not episodes. They still
@@ -31,14 +31,21 @@ async function uniqueSlug(base: string, youtubeId: string): Promise<string> {
   return `${candidate}-${youtubeId.slice(0, 6).toLowerCase()}`;
 }
 
-async function tagConnections(names: string[]) {
-  const unique = [...new Set(names.map((n) => n.trim()).filter(Boolean))];
+/**
+ * Topics come from `deriveTopics`, which reads the episode's own title and
+ * notes. YouTube's `snippet.tags` is deliberately ignored: the channel filled
+ * it in on exactly one video, which left the archive filter showing eight
+ * chips that each matched a single episode.
+ */
+async function tagConnections(video: { title: string; description?: string | null }) {
+  const derived = deriveTopics(video);
   const tags = await Promise.all(
-    unique.map((name) =>
+    derived.map((topic) =>
       db.tag.upsert({
-        where: { slug: slugify(name) },
-        create: { name, slug: slugify(name) },
-        update: {},
+        where: { slug: topic.slug },
+        // Keep the name in step with the taxonomy if it is ever reworded.
+        create: { name: topic.name, slug: topic.slug },
+        update: { name: topic.name },
         select: { id: true },
       }),
     ),
@@ -53,7 +60,7 @@ async function upsertEpisode(video: YouTubeVideo) {
   });
 
   const slug = existing?.slug ?? (await uniqueSlug(video.slug, video.youtubeId));
-  const tags = await tagConnections(video.tags);
+  const tags = await tagConnections(video);
 
   /**
    * Fields YouTube owns. Everything else on the record — show notes, transcript,
@@ -123,6 +130,13 @@ export async function syncFromYouTube(): Promise<SyncResult> {
       if (outcome === "added") added++;
       else updated++;
     }
+
+    /**
+     * A topic that no longer matches any episode — a reworded taxonomy, or
+     * one of the old YouTube tags this replaced — would otherwise sit in the
+     * table forever. Nothing else owns Tag rows, so this is safe to sweep.
+     */
+    await db.tag.deleteMany({ where: { episodes: { none: {} } } });
 
     await db.syncRun.update({
       where: { id: run.id },

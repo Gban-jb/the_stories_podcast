@@ -15,7 +15,7 @@ const lora = Lora({
   subsets: ["latin"],
   variable: "--font-lora",
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
 
@@ -29,7 +29,8 @@ const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   variable: "--font-plex-mono",
   display: "swap",
-  weight: ["400", "500"],
+  // 700 is load-bearing: every label on the site is set at Bold.
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {

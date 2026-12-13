@@ -31,7 +31,13 @@ export function Masthead({ runtimes }: { runtimes: number[] }) {
         </div>
 
         <div className="mt-10 grid items-end gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-          <h1 className="text-display font-display">
+          {/*
+            Each line is one line by design — the pair is the composition.
+            nowrap keeps it that way: the headline is clamped by viewport
+            width, so at SemiBold the longer line would otherwise break into
+            three and the rhythm would go with it.
+          */}
+          <h1 className="text-display font-display whitespace-nowrap">
             <span className="line-mask">
               <span>{site.headline.lead}</span>
             </span>
