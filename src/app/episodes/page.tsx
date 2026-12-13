@@ -81,7 +81,7 @@ export default async function EpisodesPage({
           </p>
           <Link
             href="/episodes"
-            className="label mt-7 inline-block rounded-md border-2 border-rule-strong px-5 py-3.5 text-ink transition-colors hover:border-brick hover:bg-brick hover:text-paper"
+            className="label mt-7 inline-block rounded-full border-2 border-rule-strong px-5 py-3.5 text-ink transition-colors hover:border-brick hover:bg-brick hover:text-paper"
           >
             Clear filters
           </Link>

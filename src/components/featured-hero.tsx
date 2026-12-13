@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ArrowLink } from "./arrow-link";
 import { YouTubeEmbed } from "./youtube-embed";
 import { formatDate, formatDuration, formatEpisodeNumber } from "@/lib/format";
 
@@ -65,16 +66,27 @@ export function FeaturedHero({ episode }: { episode: HeroEpisode }) {
             )}
           </div>
 
-          <Link
+          <ArrowLink
             href={`/episodes/${episode.slug}`}
-            className="inline-flex shrink-0 items-center gap-2 rounded-[5px] bg-ember px-4 py-3 text-[0.8125rem] font-semibold text-dark transition-colors hover:bg-ember-deep"
+            tone="onDark"
+            className="shrink-0"
+            icon={
+              <span className="mr-2" aria-hidden="true">
+                &#9654;
+              </span>
+            }
           >
-            <span aria-hidden="true">▶</span>
             Watch episode
-          </Link>
+          </ArrowLink>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:gap-7">
+        {/*
+          min-w-0 on the tracks: a grid item's min-width is auto, so the
+          chapter panel's padding and the longest chapter title were setting
+          a floor wider than the column and pushing the whole band past the
+          viewport on a phone.
+        */}
+        <div className="mt-8 grid gap-6 [&>*]:min-w-0 lg:grid-cols-[1.5fr_1fr] lg:gap-7">
           <YouTubeEmbed
             youtubeId={episode.youtubeId}
             title={episode.title}
@@ -85,7 +97,7 @@ export function FeaturedHero({ episode }: { episode: HeroEpisode }) {
           />
 
           {chapters.length > 0 && (
-            <div className="flex flex-col rounded-lg border border-rule-dark bg-dark-raised p-6">
+            <div className="flex flex-col rounded-card border border-rule-dark bg-dark-raised p-7">
               <p className="label text-muted">In this episode</p>
               <h2 className="mt-3 font-display text-[1.9375rem] leading-[1.29] tracking-[-0.04em] text-cream">
                 Jump to a chapter
@@ -97,7 +109,7 @@ export function FeaturedHero({ episode }: { episode: HeroEpisode }) {
                     <button
                       type="button"
                       onClick={() => setStartSeconds(chapter.startSeconds)}
-                      className="group flex w-full items-center gap-4 rounded-[5px] bg-dark px-3.5 py-2.5 text-left transition-colors hover:bg-brick"
+                      className="group flex w-full items-center gap-4 rounded-panel bg-dark px-4 py-3 text-left transition-colors hover:bg-brick"
                     >
                       <span className="timecode shrink-0 text-[0.6875rem] text-ember transition-colors group-hover:text-cream">
                         {formatDuration(chapter.startSeconds)}

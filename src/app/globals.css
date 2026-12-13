@@ -61,6 +61,17 @@
   --text-label--letter-spacing: 0.08em;
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  /*
+    Squarespace's curve — an in-out cubic. It is the single easing on their
+    marketing pages, and using one curve everywhere is most of why that motion
+    reads as considered rather than busy. Interactions run 200–350ms on it;
+    entrances run 700–900ms.
+  */
+  --ease-sq: cubic-bezier(0.645, 0.045, 0.355, 1);
+
+  /* Their card radius is 30px and their pills are fully round. */
+  --radius-card: 1.875rem;
+  --radius-panel: 1.25rem;
 }
 
 @layer base {
@@ -252,4 +263,75 @@
 
 @utility lamp-pulse {
   animation: lamp 2.4s ease-in-out infinite;
+}
+
+
+/* ---------------------------------------------------------------------------
+   Scroll reveal
+
+   Content starts a little low and transparent, and settles when it comes into
+   view. The <Reveal> component owns the observing and the stagger delay; this
+   is only the two states it toggles between.
+
+   `will-change` is deliberately not set: these run once, and leaving a few
+   dozen elements permanently promoted to their own layer costs more than the
+   one-off paint it would save.
+--------------------------------------------------------------------------- */
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition:
+    opacity 0.8s var(--ease-sq),
+    transform 0.8s var(--ease-sq);
+}
+
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/*
+  Someone who asked for less motion still gets the content — they just get it
+  without the travel. The blanket rule near the top of this file shortens the
+  transition; this makes sure the start state can never be left behind.
+*/
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The arrow CTA
+
+   Squarespace's buttons hold an arrow tucked behind the label. On hover the
+   label slides back to its true position and the arrow slides out from under
+   it. The arrow's width is always reserved, so nothing reflows — only
+   transforms and opacity animate.
+--------------------------------------------------------------------------- */
+
+@utility cta-label {
+  transform: translateX(0.5rem);
+  transition: transform 0.35s var(--ease-sq);
+
+  .group:hover &,
+  .group:focus-visible & {
+    transform: translateX(0);
+  }
+}
+
+@utility cta-arrow {
+  opacity: 0;
+  transform: translateX(-0.75rem);
+  transition:
+    opacity 0.25s var(--ease-sq),
+    transform 0.25s var(--ease-sq);
+
+  .group:hover &,
+  .group:focus-visible & {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }

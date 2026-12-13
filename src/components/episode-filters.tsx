@@ -66,7 +66,7 @@ export function EpisodeFilters({ tags }: { tags: Tag[] }) {
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder="Search episodes, guests and show notes"
-            className="w-full rounded-lg border-2 border-rule-strong bg-paper-sunk px-4 py-3.5 text-[0.9375rem] font-medium text-ink transition-colors placeholder:font-normal placeholder:text-muted focus:border-brick focus:outline-none"
+            className="w-full rounded-full border-2 border-rule-strong bg-paper-sunk px-4 py-3.5 text-[0.9375rem] font-medium text-ink transition-colors placeholder:font-normal placeholder:text-muted focus:border-brick focus:outline-none"
           />
         </div>
 
@@ -78,7 +78,7 @@ export function EpisodeFilters({ tags }: { tags: Tag[] }) {
             id="episode-sort"
             value={activeSort}
             onChange={(e) => apply({ sort: e.target.value })}
-            className="rounded-lg border-2 border-rule-strong bg-paper-sunk px-3 py-3.5 text-[0.9375rem] font-semibold text-ink transition-colors focus:border-brick focus:outline-none"
+            className="rounded-full border-2 border-rule-strong bg-paper-sunk px-4 py-3.5 text-[0.9375rem] font-semibold text-ink transition-colors focus:border-brick focus:outline-none"
           >
             {sorts.map((s) => (
               <option key={s.value} value={s.value} className="bg-paper-sunk">
@@ -95,7 +95,7 @@ export function EpisodeFilters({ tags }: { tags: Tag[] }) {
             type="button"
             onClick={() => apply({ tag: null })}
             aria-pressed={!activeTag}
-            className={`label rounded-md border-2 px-3.5 py-2.5 transition-colors ${
+            className={`label rounded-full border-2 px-4 py-2.5 transition-colors ${
               !activeTag
                 ? "border-brick bg-brick text-paper"
                 : "border-rule-strong text-ink hover:border-brick hover:text-brick"
@@ -111,7 +111,7 @@ export function EpisodeFilters({ tags }: { tags: Tag[] }) {
                 type="button"
                 onClick={() => apply({ tag: active ? null : tag.slug })}
                 aria-pressed={active}
-                className={`label rounded-md border-2 px-3.5 py-2.5 transition-colors ${
+                className={`label rounded-full border-2 px-4 py-2.5 transition-colors ${
                   active
                     ? "border-brick bg-brick text-paper"
                     : "border-rule-strong text-ink hover:border-brick hover:text-brick"

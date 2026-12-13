@@ -83,7 +83,7 @@ export function SubscribeForm({
           placeholder="you@example.com"
           aria-describedby={state.status === "error" ? "subscribe-error" : undefined}
           aria-invalid={state.status === "error"}
-          className={`min-w-0 flex-1 rounded-[5px] border px-4 py-3.5 text-sm focus:outline-none ${
+          className={`min-w-0 flex-1 rounded-full border-2 px-5 py-3.5 text-sm focus:outline-none ${
             onBrick
               ? "border-paper/25 bg-paper/10 text-cream placeholder:text-paper/50 focus:border-paper/60"
               : "border-rule-strong bg-paper-sunk text-ink placeholder:text-muted focus:border-brick"
@@ -92,7 +92,7 @@ export function SubscribeForm({
         <button
           type="submit"
           disabled={state.status === "sending"}
-          className={`shrink-0 rounded-[5px] px-5 py-3.5 text-[0.8125rem] font-semibold transition-colors disabled:opacity-50 ${
+          className={`shrink-0 rounded-full px-6 py-3.5 text-[0.8125rem] font-semibold transition-colors disabled:opacity-50 ${
             onBrick
               ? "bg-cream text-brick hover:bg-paper"
               : "bg-brick text-paper hover:bg-brick-deep"

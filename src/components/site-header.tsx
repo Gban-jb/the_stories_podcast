@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { site, channels, primaryChannel } from "@/lib/site";
+import { homeSections } from "@/lib/sections";
 import { ChannelIcon } from "./channel-icon";
+import { SectionNav } from "./section-nav";
 
 const nav = [
   { href: "/episodes", label: "Episodes" },
@@ -27,12 +29,25 @@ export function SiteHeader() {
   const open = openedAt === pathname;
   const setOpen = (next: boolean) => setOpenedAt(next ? pathname : null);
 
+  /**
+   * `past` is the deeper threshold the home page uses to hand the nav over to
+   * the section tracker — roughly once the masthead has left. `scrolled` is
+   * the shallow one that condenses the bar and brings in the backdrop.
+   */
+  const [past, setPast] = useState(false);
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      setPast(window.scrollY > window.innerHeight * 0.7);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const isHome = pathname === "/";
+  const onSections = isHome && past;
 
   /* ---- The playhead -------------------------------------------------
      A single brick bar sits under whichever link you're pointing at and
@@ -115,11 +130,25 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
-          <div
-            ref={listRef}
-            className="relative flex items-center gap-7"
-            onMouseLeave={() => setHovered(null)}
-          >
+          {/*
+            On the home page the main links hand over to a section tracker
+            once you're past the masthead — the page is one long read, so
+            where you are in it is more useful than where else you could go.
+            The two are stacked in a grid cell and cross-faded so the swap
+            doesn't shift anything either side of them.
+          */}
+          <div className="grid items-center">
+            <div
+              className={`col-start-1 row-start-1 transition-opacity duration-500 ease-sq ${
+                onSections ? "pointer-events-none opacity-0" : "opacity-100"
+              }`}
+              aria-hidden={onSections}
+            >
+              <div
+                ref={listRef}
+                className="relative flex items-center gap-7"
+                onMouseLeave={() => setHovered(null)}
+              >
             {nav.map((item, i) => {
               const active = i === activeIndex;
               return (
@@ -142,15 +171,28 @@ export function SiteHeader() {
               );
             })}
 
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-1.5 left-0 h-[3px] rounded-full bg-brick transition-[transform,width,opacity] duration-[420ms] ease-out-soft"
-              style={{
-                transform: `translateX(${bar.left}px)`,
-                width: `${bar.width}px`,
-                opacity: marked === null ? 0 : 1,
-              }}
-            />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-1.5 left-0 h-[3px] rounded-full bg-brick transition-[transform,width,opacity] duration-[420ms] ease-out-soft"
+                  style={{
+                    transform: `translateX(${bar.left}px)`,
+                    width: `${bar.width}px`,
+                    opacity: marked === null ? 0 : 1,
+                  }}
+                />
+              </div>
+            </div>
+
+            {isHome && (
+              <div
+                className={`col-start-1 row-start-1 transition-opacity duration-500 ease-sq ${
+                  onSections ? "opacity-100" : "pointer-events-none opacity-0"
+                }`}
+                aria-hidden={!onSections}
+              >
+                <SectionNav sections={homeSections} />
+              </div>
+            )}
           </div>
 
           <a
