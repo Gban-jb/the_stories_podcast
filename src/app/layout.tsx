@@ -51,8 +51,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#16110f",
-  colorScheme: "dark",
+  // The page is paper now, not the old dark ground. Leaving these dark made
+  // mobile browser chrome and native form controls render for a dark page.
+  themeColor: "#faf6ef",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
