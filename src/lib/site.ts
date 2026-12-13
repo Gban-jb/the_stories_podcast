@@ -9,7 +9,7 @@ export const site = {
    * The wordmark in the header and footer, where the full name is too long to
    * set at display size. Keep it recognisable as a short form of `name`.
    */
-  shortName: "Stories",
+  shortName: "The Stories",
   /** Shown after the name in the title bar and on social cards. */
   tagline: "A podcast of true accounts, told once, at length.",
   /**
