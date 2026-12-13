@@ -40,7 +40,7 @@ export function SiteFooter() {
             {site.shortName}.
           </p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/60">
-            {site.tagline} New episodes {site.cadence}.
+            {site.tagline}
           </p>
         </div>
 

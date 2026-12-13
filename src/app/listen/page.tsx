@@ -71,7 +71,7 @@ export default async function ListenPage() {
         <div>
           <h2 className="label text-muted">Or by email</h2>
           <p className="mt-4 text-lede text-body">
-            One note each time an episode goes up. New ones land {site.cadence}.
+            One short note each time a new episode goes up.
           </p>
         </div>
         <div>

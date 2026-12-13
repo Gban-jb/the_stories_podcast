@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site, hosts, channels } from "@/lib/site";
+import { site, channels } from "@/lib/site";
 import { getShowStats, getRuntimeSeries } from "@/lib/episodes";
 import { WaveformDivider } from "@/components/waveform-divider";
 import { ChannelIcon } from "@/components/channel-icon";
@@ -71,21 +71,6 @@ export default async function AboutPage() {
 
       <section className="shell mt-24 grid gap-12 md:grid-cols-[1fr_1.2fr] md:gap-20">
         <div>
-          <h2 className="label text-muted">Who makes it</h2>
-        </div>
-        <ul className="space-y-10">
-          {hosts.map((host) => (
-            <li key={host.name}>
-              <p className="font-display text-3xl">{host.name}</p>
-              <p className="label mt-2 text-brick-deep">{host.role}</p>
-              <p className="mt-4 max-w-prose leading-relaxed text-body">{host.bio}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="shell mt-24 grid gap-12 md:grid-cols-[1fr_1.2fr] md:gap-20">
-        <div>
           <h2 className="label text-muted">Be on it</h2>
         </div>
         <div>
@@ -100,7 +85,7 @@ export default async function AboutPage() {
                   href={c.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="label inline-flex items-center gap-2 border border-rule-strong px-4 py-3 text-body transition-colors hover:border-brick hover:text-brick"
+                  className="label inline-flex items-center gap-2 rounded-full border-2 border-rule-strong px-5 py-3 text-ink transition-colors duration-300 ease-sq hover:border-brick hover:bg-brick hover:text-paper"
                 >
                   <ChannelIcon icon={c.icon} className="size-4" />
                   {c.label}

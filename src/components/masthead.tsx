@@ -1,4 +1,4 @@
-import { site } from "@/lib/site";
+import { site, primaryChannel } from "@/lib/site";
 import { Waveform } from "./waveform";
 import { barsFromDurations } from "@/lib/waveform";
 
@@ -25,8 +25,8 @@ export function Masthead({ runtimes }: { runtimes: number[] }) {
             {site.name}
           </span>
           <span className="text-muted">
-            New episodes <span className="text-rule-strong">/</span>{" "}
-            {site.cadence}
+            Filmed <span className="text-rule-strong">/</span> Released on{" "}
+            {primaryChannel.label}
           </span>
         </div>
 

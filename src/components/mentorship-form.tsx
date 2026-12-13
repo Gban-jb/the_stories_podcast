@@ -34,7 +34,7 @@ type Status =
   | { kind: "failed"; message: string };
 
 const input =
-  "mt-2.5 w-full border border-rule-strong bg-paper-sunk px-4 py-3.5 text-sm text-ink placeholder:text-muted transition-colors focus:border-brick focus:outline-none";
+  "mt-2.5 w-full rounded-panel border-2 border-rule-strong bg-paper-sunk px-4 py-3.5 text-[0.9375rem] font-medium text-ink transition-colors duration-300 ease-sq placeholder:font-normal placeholder:text-muted focus:border-brick focus:outline-none";
 
 export function MentorshipForm() {
   const [values, setValues] = useState<Fields>(empty);
@@ -94,7 +94,7 @@ export function MentorshipForm() {
   if (status.kind === "booked") {
     return (
       <div className="mx-auto max-w-4xl">
-        <div className="border border-brick/30 bg-paper-sunk p-7 md:p-9">
+        <div className="rounded-card border-2 border-brick/30 bg-paper-sunk p-8 md:p-11">
           <p className="label text-brick">Step 2 of 2</p>
           <h2 className="mt-4 max-w-xl text-title font-display">
             Got your details. Now pick a time.
@@ -224,7 +224,7 @@ export function MentorshipForm() {
         {/* --- Level --- */}
         <fieldset className="mt-12 border-none p-0">
           <legend className="label text-muted">What are you aiming for?</legend>
-          <div className="mt-4 grid gap-px border border-rule bg-rule sm:grid-cols-2">
+          <div className="mt-4 grid gap-px overflow-hidden rounded-card border-2 border-rule bg-rule sm:grid-cols-2">
             {studyLevels.map((option) => {
               const active = values.level === option.value;
               return (
@@ -266,7 +266,7 @@ export function MentorshipForm() {
               return (
                 <label
                   key={option.value}
-                  className={`label cursor-pointer border px-4 py-3 transition-colors ${
+                  className={`label cursor-pointer rounded-full border-2 px-4 py-2.5 transition-colors duration-300 ease-sq ${
                     active
                       ? "border-brick bg-brick text-paper"
                       : "border-rule-strong text-body hover:border-brick hover:text-brick"
@@ -327,7 +327,7 @@ export function MentorshipForm() {
           <button
             type="submit"
             disabled={sending}
-            className="label bg-brick px-7 py-4 text-paper transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="label rounded-full bg-brick px-8 py-4 text-paper transition-colors duration-300 ease-sq hover:bg-brick-deep disabled:opacity-50"
           >
             {sending ? "Saving…" : "Continue to pick a time"}
           </button>
@@ -347,7 +347,7 @@ export function MentorshipForm() {
       </form>
 
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <div className="border border-rule bg-paper-sunk p-7">
+        <div className="rounded-card border-2 border-rule bg-paper-sunk p-8">
           <p className="label text-muted">What the call is</p>
           <ul className="mt-5 space-y-4 text-sm leading-relaxed text-body">
             <li className="flex gap-3">

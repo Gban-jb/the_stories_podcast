@@ -1,4 +1,4 @@
-import { site, channels, mentorship } from "@/lib/site";
+import { channels, mentorship, primaryChannel } from "@/lib/site";
 import {
   getFeaturedEpisodeWithChapters,
   getLatestEpisodes,
@@ -110,13 +110,13 @@ export default async function HomePage() {
                       className="lamp-pulse size-2 rounded-full bg-ember"
                       aria-hidden="true"
                     />
-                    <span className="label text-ember">New episodes</span>
+                    <span className="label text-ember">Where to watch</span>
                   </span>
                   <p className="mt-5 font-display text-[2.5rem] leading-none font-semibold text-cream">
-                    {site.cadence}
+                    {primaryChannel.label}
                   </p>
                   <p className="mt-4 text-sm text-paper/65">
-                    Filmed and released on YouTube.
+                    Every episode, filmed, in full.
                   </p>
                 </div>
               </Reveal>
@@ -238,8 +238,8 @@ export default async function HomePage() {
               A note when a new one lands.
             </h2>
             <p className="mt-5 max-w-sm text-paper/75">
-              One short email each {site.cadence.replace(/s$/, "")} episode,
-              with the story behind the story.
+              One short email each time an episode goes up, with the story
+              behind the story.
             </p>
           </Reveal>
           <Reveal className="md:pt-12" delay={80}>

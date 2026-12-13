@@ -20,12 +20,17 @@ export const site = {
   /** The masthead's standfirst, beside the waveform. */
   lede: "Long-form conversations with people who lived through something worth an hour of your attention.",
   description:
-    "Long-form conversations with people who lived through something worth an hour of your attention. New episode every Thursday, filmed and released on YouTube.",
+    "Long-form conversations with people who lived through something worth an hour of your attention. Filmed and released on YouTube.",
   /** Set this to the deployed origin before launch — used for canonical URLs and social cards. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_US",
-  /** Used in the footer and the subscribe copy. */
-  cadence: "Thursdays",
+  /**
+   * No release schedule is published. Episodes go up when they're ready, and
+   * promising a day the show doesn't keep is worse than promising nothing —
+   * so nothing on the site states a cadence. If a regular slot ever starts,
+   * add it back here and to the places that used to read it: the masthead
+   * meta line, the footer, /listen, and the episode page's sign-off.
+   */
 } as const;
 
 export type Channel = {
@@ -102,12 +107,9 @@ export const mentorship = {
 export const primaryChannel =
   channels.find((c) => c.primary) ?? channels[0];
 
-/** Who makes it. Rendered on /about. */
-export const hosts = [
-  {
-    name: "Your Name",
-    role: "Host",
-    bio: "Add a few lines here. What draws you to a story, and what you do with it once someone trusts you enough to tell it.",
-    avatarUrl: null as string | null,
-  },
-];
+/*
+ * There was a `hosts` list here with a single "Your Name / Add a few lines
+ * here" placeholder, rendered on /about under "Who makes it". It was never
+ * filled in, so the page was publishing scaffolding. Removed rather than
+ * hidden — when there are real names to list, this is the place for them.
+ */

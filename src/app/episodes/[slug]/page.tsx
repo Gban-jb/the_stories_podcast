@@ -202,7 +202,7 @@ export default async function EpisodePage({ params }: Props) {
           <section className="border-t border-rule pt-8">
             <h2 className="font-display text-xl">Don&apos;t miss the next one</h2>
             <p className="mt-2 text-sm text-body">
-              New episodes {site.cadence}, on {primaryChannel.label} first.
+              Every episode goes up on {primaryChannel.label} first.
             </p>
             <div className="mt-5">
               <SubscribeForm source={`episode:${episode.slug}`} />

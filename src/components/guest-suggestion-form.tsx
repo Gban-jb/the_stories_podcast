@@ -31,7 +31,7 @@ type Status =
   | { kind: "failed"; message: string };
 
 const field =
-  "mt-2.5 w-full border border-rule-strong bg-paper-sunk px-4 py-3.5 text-sm text-ink placeholder:text-muted transition-colors focus:border-brick focus:outline-none";
+  "mt-2.5 w-full rounded-panel border-2 border-rule-strong bg-paper-sunk px-4 py-3.5 text-[0.9375rem] font-medium text-ink transition-colors duration-300 ease-sq placeholder:font-normal placeholder:text-muted focus:border-brick focus:outline-none";
 
 export function GuestSuggestionForm() {
   const [values, setValues] = useState<Fields>(empty);
@@ -97,7 +97,7 @@ export function GuestSuggestionForm() {
 
   if (status.kind === "sent") {
     return (
-      <div className="border border-brick/30 bg-paper-sunk p-9 md:p-12">
+      <div className="rounded-card border-2 border-brick/30 bg-paper-sunk p-9 md:p-12">
         <p className="label text-brick">Received</p>
         <h2 className="mt-5 max-w-xl text-title font-display">
           {status.name} is on the list.
@@ -111,7 +111,7 @@ export function GuestSuggestionForm() {
         <button
           type="button"
           onClick={() => setStatus({ kind: "editing" })}
-          className="label mt-10 border border-rule-strong px-5 py-3.5 text-ink transition-colors hover:border-brick hover:text-brick"
+          className="label mt-10 rounded-full border-2 border-rule-strong px-6 py-3.5 text-ink transition-colors duration-300 ease-sq hover:border-brick hover:bg-brick hover:text-paper"
         >
           Suggest someone else
         </button>
@@ -322,7 +322,7 @@ export function GuestSuggestionForm() {
             <button
               type="submit"
               disabled={sending}
-              className="label bg-brick px-7 py-4 text-paper transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="label rounded-full bg-brick px-8 py-4 text-paper transition-colors duration-300 ease-sq hover:bg-brick-deep disabled:opacity-50"
             >
               {sending ? "Sending…" : "Send the suggestion"}
             </button>
@@ -346,7 +346,7 @@ export function GuestSuggestionForm() {
       <aside className="lg:sticky lg:top-28 lg:self-start">
         <p className="label text-muted">The episode you&apos;re proposing</p>
 
-        <div className="mt-5 border border-rule bg-paper-sunk p-6">
+        <div className="mt-5 rounded-card border-2 border-rule bg-paper-sunk p-7">
           <div className="label flex items-center gap-2.5 text-muted">
             <span className="text-brick-deep">EP ???</span>
             <span aria-hidden="true">·</span>
