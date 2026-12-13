@@ -65,7 +65,7 @@ export function SubscribeForm({
     <form onSubmit={onSubmit} className="max-w-md">
       <label
         htmlFor="subscribe-email"
-        className={`label ${onBrick ? "text-paper/70" : "text-muted"}`}
+        className={`label ${onBrick ? "text-cream" : "text-muted"}`}
       >
         Email address
       </label>
@@ -85,7 +85,7 @@ export function SubscribeForm({
           aria-invalid={state.status === "error"}
           className={`min-w-0 flex-1 rounded-full border-2 px-5 py-3.5 text-sm focus:outline-none ${
             onBrick
-              ? "border-paper/25 bg-paper/10 text-cream placeholder:text-paper/50 focus:border-paper/60"
+              ? "border-transparent bg-cream text-ink placeholder:text-muted focus:border-dark"
               : "border-rule-strong bg-paper-sunk text-ink placeholder:text-muted focus:border-brick"
           }`}
         />
@@ -94,7 +94,7 @@ export function SubscribeForm({
           disabled={state.status === "sending"}
           className={`shrink-0 rounded-full px-6 py-3.5 text-[0.8125rem] font-semibold transition-colors disabled:opacity-50 ${
             onBrick
-              ? "bg-cream text-brick hover:bg-paper"
+              ? "bg-dark text-cream hover:bg-ink"
               : "bg-brick text-paper hover:bg-brick-deep"
           }`}
         >
@@ -106,12 +106,12 @@ export function SubscribeForm({
         <p
           id="subscribe-error"
           role="alert"
-          className={`mt-3 text-sm ${onBrick ? "text-cream" : "text-brick"}`}
+          className={`mt-3 text-sm font-semibold ${onBrick ? "text-cream" : "text-brick"}`}
         >
           {state.message}
         </p>
       )}
-      <p className={`mt-3 text-xs ${onBrick ? "text-paper/60" : "text-muted"}`}>
+      <p className={`mt-3 text-xs ${onBrick ? "text-cream/90" : "text-muted"}`}>
         One email per episode. Unsubscribe anytime.
       </p>
     </form>

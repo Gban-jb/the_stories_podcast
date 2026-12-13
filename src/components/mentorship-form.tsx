@@ -118,7 +118,7 @@ export function MentorshipForm() {
               Or reach us at{" "}
               <a
                 href={`mailto:${mentorship.contactEmail}`}
-                className="break-all text-brick underline underline-offset-4 hover:no-underline"
+                className="break-all font-semibold text-ember underline underline-offset-4 hover:no-underline"
               >
                 {mentorship.contactEmail}
               </a>
@@ -347,22 +347,22 @@ export function MentorshipForm() {
       </form>
 
       <aside className="lg:sticky lg:top-28 lg:self-start">
-        <div className="rounded-card border-2 border-rule bg-paper-sunk p-8">
-          <p className="label text-muted">What the call is</p>
-          <ul className="mt-5 space-y-4 text-sm leading-relaxed text-body">
+        <div className="rounded-card bg-dark p-8">
+          <p className="label text-ember">What the call is</p>
+          <ul className="mt-5 space-y-4 text-sm leading-relaxed text-paper/80">
             <li className="flex gap-3">
-              <span className="timecode shrink-0 text-muted">01</span>
+              <span className="timecode shrink-0 font-bold text-ember">01</span>
               <span>{mentorship.minutes} minutes, free, by video. No preparation needed.</span>
             </li>
             <li className="flex gap-3">
-              <span className="timecode shrink-0 text-muted">02</span>
+              <span className="timecode shrink-0 font-bold text-ember">02</span>
               <span>
                 We go through where you are — your grades, your field, what
                 you&apos;re aiming at.
               </span>
             </li>
             <li className="flex gap-3">
-              <span className="timecode shrink-0 text-muted">03</span>
+              <span className="timecode shrink-0 font-bold text-ember">03</span>
               <span>
                 You leave with concrete next steps, and we say plainly if
                 we&apos;re not the right help.
@@ -370,17 +370,17 @@ export function MentorshipForm() {
             </li>
           </ul>
 
-          <p className="mt-7 border-t border-rule pt-6 text-xs leading-relaxed text-muted">
+          <p className="mt-7 border-t border-rule-dark pt-6 text-xs leading-relaxed text-paper/65">
             The same people who make the show. We&apos;ve been through these
             applications ourselves, and so has every guest on it.
           </p>
 
           {mentorship.contactEmail && (
-            <p className="mt-5 text-xs leading-relaxed text-muted">
+            <p className="mt-5 text-xs leading-relaxed text-paper/65">
               Rather just write?{" "}
               <a
                 href={`mailto:${mentorship.contactEmail}`}
-                className="break-all text-brick underline underline-offset-4 hover:no-underline"
+                className="break-all font-semibold text-ember underline underline-offset-4 hover:no-underline"
               >
                 {mentorship.contactEmail}
               </a>

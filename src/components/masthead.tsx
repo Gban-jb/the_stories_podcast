@@ -1,6 +1,7 @@
-import { site, primaryChannel } from "@/lib/site";
+import { site } from "@/lib/site";
 import { Waveform } from "./waveform";
 import { barsFromDurations } from "@/lib/waveform";
+import { spokenDuration } from "@/lib/format";
 
 /**
  * The masthead states what the show is before it shows you anything. Per the
@@ -12,6 +13,8 @@ import { barsFromDurations } from "@/lib/waveform";
  */
 export function Masthead({ runtimes }: { runtimes: number[] }) {
   const bars = barsFromDurations(runtimes, 96);
+  // The same numbers the waveform is drawn from, said in words.
+  const total = runtimes.reduce((sum, n) => sum + n, 0);
 
   return (
     <section className="pt-12 pb-16 md:pt-16 md:pb-24">
@@ -24,10 +27,13 @@ export function Masthead({ runtimes }: { runtimes: number[] }) {
             />
             {site.name}
           </span>
-          <span className="text-muted">
-            Filmed <span className="text-rule-strong">/</span> Released on{" "}
-            {primaryChannel.label}
-          </span>
+          {runtimes.length > 0 && (
+            <span className="text-muted">
+              {runtimes.length} episodes{" "}
+              <span className="text-rule-strong">/</span>{" "}
+              {spokenDuration(total)}
+            </span>
+          )}
         </div>
 
         <div className="mt-10 grid items-end gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">

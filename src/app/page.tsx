@@ -237,7 +237,7 @@ export default async function HomePage() {
             <h2 className="mt-5 text-title font-display text-cream">
               A note when a new one lands.
             </h2>
-            <p className="mt-5 max-w-sm text-paper/75">
+            <p className="mt-5 max-w-sm text-cream/90">
               One short email each time an episode goes up, with the story
               behind the story.
             </p>
