@@ -10,6 +10,8 @@ import { AdminSyncButton } from "@/components/admin-sync-button";
 import { AdminEpisodeForm } from "@/components/admin-episode-form";
 import { AdminSuggestionRow } from "@/components/admin-suggestion-row";
 import { AdminMentorshipRow } from "@/components/admin-mentorship-row";
+import { AdminSponsorRow } from "@/components/admin-sponsor-row";
+import { sponsorName } from "@/lib/sponsor";
 import { fieldLabel, levelLabel } from "@/lib/mentorship";
 import { formatDate, formatDuration, formatEpisodeNumber } from "@/lib/format";
 
@@ -50,6 +52,8 @@ export default async function AdminPage() {
     newSuggestions,
     mentorships,
     newMentorships,
+    sponsors,
+    newSponsors,
   ] = await Promise.all([
     db.episode.findMany({
       orderBy: { publishedAt: "desc" },
@@ -81,6 +85,11 @@ export default async function AdminPage() {
         take: 50,
       }),
       db.mentorshipRequest.count({ where: { status: "NEW" } }),
+      db.sponsorEnquiry.findMany({
+        orderBy: [{ status: "asc" }, { createdAt: "desc" }],
+        take: 50,
+      }),
+      db.sponsorEnquiry.count({ where: { status: "NEW" } }),
     ]);
 
   const countFor = (status: string) =>
@@ -103,7 +112,7 @@ export default async function AdminPage() {
         </form>
       </div>
 
-      <dl className="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-6">
+      <dl className="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-4 lg:grid-cols-7">
         {[
           { label: "Published", value: countFor("PUBLISHED") },
           { label: "Draft", value: countFor("DRAFT") },
@@ -111,6 +120,7 @@ export default async function AdminPage() {
           { label: "Subscribers", value: subscribers },
           { label: "New suggestions", value: newSuggestions },
           { label: "Mentorship", value: newMentorships },
+          { label: "Sponsors", value: newSponsors },
         ].map((stat) => (
           <div key={stat.label} className="bg-paper p-6">
             <dt className="label text-muted">{stat.label}</dt>
@@ -330,6 +340,84 @@ export default async function AdminPage() {
                     </div>
 
                     <AdminSuggestionRow suggestion={s} />
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="mt-14">
+        <h2 className="font-display text-2xl">Sponsorship enquiries</h2>
+        <p className="mt-2 text-sm text-body">
+          Sent from /sponsor. Business contact details — same care as the rest.
+        </p>
+
+        {sponsors.length === 0 ? (
+          <p className="mt-8 text-body">No enquiries yet.</p>
+        ) : (
+          <ul className="mt-8 space-y-px">
+            {sponsors.map((e) => (
+              <li key={e.id} className="border border-rule bg-paper-sunk">
+                <details className="group">
+                  <summary className="flex cursor-pointer flex-wrap items-center gap-x-4 gap-y-2 p-5 hover:bg-paper">
+                    <span className="min-w-0 flex-1 truncate font-display text-lg">
+                      {sponsorName(e)}
+                    </span>
+                    <span
+                      className={`label shrink-0 ${
+                        e.status === "NEW"
+                          ? "text-brick"
+                          : e.status === "DECLINED"
+                            ? "text-muted"
+                            : "text-body"
+                      }`}
+                    >
+                      {e.status.replace("_", " ").toLowerCase()}
+                    </span>
+                    <span className="timecode shrink-0 text-xs text-muted">
+                      {e.createdAt.toISOString().slice(0, 10)}
+                    </span>
+                  </summary>
+
+                  <div className="space-y-6 border-t border-rule p-5">
+                    <dl className="grid gap-5 sm:grid-cols-2">
+                      {[
+                        { label: "Email", value: e.email },
+                        { label: "Phone", value: e.phone },
+                        { label: "Company", value: e.company },
+                      ]
+                        .filter((row) => row.value)
+                        .map((row) => (
+                          <div key={row.label}>
+                            <dt className="label text-muted">{row.label}</dt>
+                            <dd className="mt-2 text-sm break-all text-body">
+                              {row.value}
+                            </dd>
+                          </div>
+                        ))}
+                    </dl>
+
+                    {e.social && (
+                      <div>
+                        <p className="label text-muted">Online presence</p>
+                        <p className="mt-2 max-w-prose text-sm leading-relaxed break-all whitespace-pre-line text-body">
+                          {e.social}
+                        </p>
+                      </div>
+                    )}
+
+                    {e.remarks && (
+                      <div>
+                        <p className="label text-muted">Remarks</p>
+                        <p className="mt-2 max-w-prose text-sm leading-relaxed whitespace-pre-line text-body">
+                          {e.remarks}
+                        </p>
+                      </div>
+                    )}
+
+                    <AdminSponsorRow enquiry={e} />
                   </div>
                 </details>
               </li>

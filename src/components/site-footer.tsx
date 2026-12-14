@@ -27,6 +27,7 @@ const groups = [
     links: [
       { href: "/mentorship", label: "Book a mentorship call" },
       { href: "/suggest-a-guest", label: "Suggest a guest" },
+      { href: "/sponsor", label: "Sponsor the show" },
     ],
   },
 ];

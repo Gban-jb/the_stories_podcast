@@ -104,6 +104,15 @@ export const mentorship = {
   contactEmail: "thestoriespodcast.np@gmail.com",
 } as const;
 
+/**
+ * Sponsorship enquiries. Same inbox as mentorship today — the show is small
+ * enough to have one — but kept as its own key so the two can be split
+ * without touching either form.
+ */
+export const sponsorship = {
+  contactEmail: "thestoriespodcast.np@gmail.com",
+} as const;
+
 export const primaryChannel =
   channels.find((c) => c.primary) ?? channels[0];
 

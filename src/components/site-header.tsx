@@ -14,6 +14,7 @@ const nav = [
   { href: "/listen", label: "Listen" },
   { href: "/mentorship", label: "Mentorship" },
   { href: "/suggest-a-guest", label: "Suggest a guest" },
+  { href: "/sponsor", label: "Sponsor" },
 ];
 
 export function SiteHeader() {

@@ -202,3 +202,48 @@ model MentorshipRequest {
   @@index([status, createdAt(sort: Desc)])
   @@index([email])
 }
+
+enum SponsorStatus {
+  NEW
+  REVIEWING
+  IN_TALKS
+  AGREED
+  DECLINED
+}
+
+/// A business enquiry about sponsoring the show. Holds the sender's own
+/// contact details, so it is never exposed through a public read path.
+model SponsorEnquiry {
+  id String @id @default(cuid())
+
+  /// A sponsor is sometimes a person and sometimes a brand, and the sender
+  /// knows which they are better than the form does. All three are optional
+  /// in the column and the schema requires either a name or a company, so
+  /// both an agency rep and a one-person brand can fill this in honestly.
+  firstName String?
+  lastName  String?
+  company   String?
+
+  /// Required: a sponsorship enquiry needs a reply, and email is the channel
+  /// that reaches a business reliably.
+  email String
+  phone String?
+
+  /// Free text. Handles, URLs and follower counts all arrive here in whatever
+  /// shape the sender uses; parsing it into fields would lose more than it
+  /// gains at this volume.
+  social String?
+
+  /// Anything they want to add. Optional on purpose — a short enquiry that
+  /// gets a reply beats a long form that gets abandoned.
+  remarks String?
+
+  status SponsorStatus @default(NEW)
+  /// Private working notes, written in the admin.
+  notes  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt(sort: Desc)])
+}
