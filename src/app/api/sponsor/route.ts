@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
-import { sponsorEnquirySchema } from "@/lib/sponsor";
+import { sponsorEnquirySchema, sponsorName } from "@/lib/sponsor";
+import { sendNotification } from "@/lib/notify";
 
 /**
  * Same shape as /api/suggest-guest: submissions are rare and human-paced, so
@@ -86,6 +87,28 @@ export async function POST(request: Request) {
       },
       select: { id: true },
     });
+
+    // Best effort, and awaited rather than floated: a serverless invocation
+    // can be frozen the moment the response is returned, which would drop a
+    // detached promise. The row is already saved, so a failure here only
+    // costs the notification, and it is logged rather than surfaced.
+    const notified = await sendNotification({
+      subject: `Sponsorship enquiry — ${sponsorName(data)}`,
+      heading: "Someone asked about sponsoring the show.",
+      lines: [
+        { label: "Name", value: [data.firstName, data.lastName].filter(Boolean).join(" ") },
+        { label: "Company", value: data.company ?? "" },
+        { label: "Email", value: data.email },
+        { label: "Phone", value: data.phone ?? "" },
+        { label: "Online", value: data.social ?? "" },
+        { label: "Remarks", value: data.remarks ?? "" },
+      ].filter((l) => l.value),
+      footer: "Reply to this email to answer them directly. Status and notes live in /admin.",
+      replyTo: data.email,
+    });
+    if (!notified.sent && notified.reason !== "Email notifications are not configured.") {
+      console.error("sponsor notification failed:", notified.reason);
+    }
 
     return NextResponse.json({ ok: true, id: enquiry.id });
   } catch (error) {

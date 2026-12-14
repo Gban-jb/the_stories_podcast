@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
-import { mentorshipSchema } from "@/lib/mentorship";
+import { mentorshipSchema, levelLabel, fieldLabel } from "@/lib/mentorship";
 import { forwardToGoogleForm } from "@/lib/google-form";
+import { sendNotification } from "@/lib/notify";
 
 const WINDOW_MS = 60 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -105,6 +106,24 @@ export async function POST(request: Request) {
 
   if (!result.forwarded) {
     console.warn(`Mentorship request ${id} not mirrored to Google: ${result.reason}`);
+  }
+
+  const notified = await sendNotification({
+    subject: `Mentorship request — ${data.firstName} ${data.lastName}`,
+    heading: "Someone asked for a mentorship call.",
+    lines: [
+      { label: "Name", value: `${data.firstName} ${data.lastName}` },
+      { label: "Email", value: data.email },
+      { label: "GPA", value: data.gpa },
+      { label: "Level", value: levelLabel(data.level) },
+      { label: "Field", value: data.fieldOther || fieldLabel(data.field) },
+      { label: "Notes", value: data.goals ?? "" },
+    ].filter((l) => l.value),
+    footer: "Reply to this email to reach them directly. Status and notes live in /admin.",
+    replyTo: data.email,
+  });
+  if (!notified.sent && notified.reason !== "Email notifications are not configured.") {
+    console.error("mentorship notification failed:", notified.reason);
   }
 
   return NextResponse.json({ ok: true, id });

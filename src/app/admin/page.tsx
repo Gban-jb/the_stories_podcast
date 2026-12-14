@@ -12,6 +12,7 @@ import { AdminSuggestionRow } from "@/components/admin-suggestion-row";
 import { AdminMentorshipRow } from "@/components/admin-mentorship-row";
 import { AdminSponsorRow } from "@/components/admin-sponsor-row";
 import { sponsorName } from "@/lib/sponsor";
+import { notifyConfigured } from "@/lib/env";
 import { fieldLabel, levelLabel } from "@/lib/mentorship";
 import { formatDate, formatDuration, formatEpisodeNumber } from "@/lib/format";
 
@@ -347,6 +348,15 @@ export default async function AdminPage() {
           </ul>
         )}
       </section>
+
+      {/* Without this line there is no way to tell from inside the app
+          whether a submission will reach anyone's inbox. */}
+      <p className="mt-14 border border-rule bg-paper-sunk p-5 text-sm text-body">
+        <span className="label mr-3 text-muted">Email alerts</span>
+        {notifyConfigured
+          ? "On. New submissions to all three forms are emailed as they arrive."
+          : "Off. Submissions are saved here but nothing is emailed — set RESEND_API_KEY, NOTIFY_FROM and NOTIFY_TO to switch it on."}
+      </p>
 
       <section className="mt-14">
         <h2 className="font-display text-2xl">Sponsorship enquiries</h2>

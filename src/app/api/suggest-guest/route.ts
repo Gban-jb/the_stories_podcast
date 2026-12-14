@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { guestSuggestionSchema, normaliseProfile } from "@/lib/guest-suggestion";
+import { sendNotification } from "@/lib/notify";
 
 /**
  * Submissions are rare and human-paced, so a small in-process counter is
@@ -87,6 +88,23 @@ export async function POST(request: Request) {
       },
       select: { id: true, firstName: true },
     });
+
+    const notified = await sendNotification({
+      subject: `Guest suggestion — ${data.firstName} ${data.lastName}`,
+      heading: "Someone suggested a guest.",
+      lines: [
+        { label: "Who", value: `${data.firstName} ${data.lastName}` },
+        { label: "Email", value: data.email ?? "" },
+        { label: "Phone", value: data.phone ?? "" },
+        { label: "LinkedIn", value: data.linkedin ?? "" },
+        { label: "Other", value: data.otherSocial ?? "" },
+        { label: "Their story", value: data.about },
+      ].filter((l) => l.value),
+      footer: "These are the suggested guest's details, not the sender's. Status and notes live in /admin.",
+    });
+    if (!notified.sent && notified.reason !== "Email notifications are not configured.") {
+      console.error("guest suggestion notification failed:", notified.reason);
+    }
 
     return NextResponse.json({ ok: true, id: suggestion.id });
   } catch (error) {

@@ -32,6 +32,16 @@ const schema = z.object({
   GOOGLE_FORM_ENTRY_FIELD: z.string().optional(),
   GOOGLE_FORM_ENTRY_GOALS: z.string().optional(),
 
+  /**
+   * Email notification for form submissions, through Resend. All optional:
+   * without them submissions are still stored, they just aren't announced.
+   * NOTIFY_FROM must be an address on a domain verified in Resend;
+   * NOTIFY_TO is wherever you actually read mail.
+   */
+  RESEND_API_KEY: z.string().optional(),
+  NOTIFY_FROM: z.string().email().optional(),
+  NOTIFY_TO: z.string().email().optional(),
+
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
 });
 
@@ -48,6 +58,10 @@ export const env = parsed.data;
 
 export const youtubeConfigured = Boolean(
   env.YOUTUBE_API_KEY && env.YOUTUBE_CHANNEL_ID,
+);
+
+export const notifyConfigured = Boolean(
+  env.RESEND_API_KEY && env.NOTIFY_FROM && env.NOTIFY_TO,
 );
 
 export const adminConfigured = Boolean(
