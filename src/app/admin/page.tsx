@@ -11,7 +11,7 @@ import { AdminEpisodeForm } from "@/components/admin-episode-form";
 import { AdminSuggestionRow } from "@/components/admin-suggestion-row";
 import { AdminMentorshipRow } from "@/components/admin-mentorship-row";
 import { AdminSponsorRow } from "@/components/admin-sponsor-row";
-import { sponsorName } from "@/lib/sponsor";
+import { sponsorName, kindLabel } from "@/lib/sponsor";
 import { notifyConfigured } from "@/lib/env";
 import { fieldLabel, levelLabel } from "@/lib/mentorship";
 import { formatDate, formatDuration, formatEpisodeNumber } from "@/lib/format";
@@ -397,6 +397,7 @@ export default async function AdminPage() {
                         { label: "Email", value: e.email },
                         { label: "Phone", value: e.phone },
                         { label: "Company", value: e.company },
+                        { label: "Wants", value: kindLabel(e.kind, e.kindOther) },
                       ]
                         .filter((row) => row.value)
                         .map((row) => (

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Waveform } from "./waveform";
-import { REMARKS_MAX } from "@/lib/sponsor";
+import { REMARKS_MAX, sponsorshipKinds } from "@/lib/sponsor";
 import { sponsorship } from "@/lib/site";
 
 type Fields = {
@@ -11,6 +11,8 @@ type Fields = {
   company: string;
   email: string;
   phone: string;
+  kind: string;
+  kindOther: string;
   social: string;
   remarks: string;
 };
@@ -21,6 +23,8 @@ const empty: Fields = {
   company: "",
   email: "",
   phone: "",
+  kind: "",
+  kindOther: "",
   social: "",
   remarks: "",
 };
@@ -269,9 +273,67 @@ export function SponsorForm() {
             </div>
           </div>
 
-          {/* --- Social presence --- */}
+          {/* --- What they want --- */}
           <div className="mt-14 flex items-baseline gap-4">
             <span className="timecode text-xs text-brick-deep">03</span>
+            <h2 className="font-display text-2xl">What you have in mind</h2>
+          </div>
+
+          <fieldset className="mt-7 border-none p-0">
+            <legend className="label text-muted">
+              What would you want to sponsor?
+            </legend>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {sponsorshipKinds.map((option) => {
+                const active = values.kind === option.value;
+                return (
+                  <label
+                    key={option.value}
+                    className={`label cursor-pointer rounded-full border-2 px-4 py-2.5 transition-colors duration-300 ease-sq ${
+                      active
+                        ? "border-brick bg-brick text-paper"
+                        : "border-rule-strong text-body hover:border-brick hover:text-brick"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="kind"
+                      value={option.value}
+                      checked={active}
+                      onChange={(e) => set("kind", e.target.value)}
+                      className="sr-only"
+                    />
+                    {option.label}
+                  </label>
+                );
+              })}
+            </div>
+            {errors.kind && <p className="mt-2 text-xs text-brick">{errors.kind}</p>}
+
+            {values.kind === "OTHER" && (
+              <div className="mt-5">
+                <label htmlFor="sponsor-kindOther" className="label text-muted">
+                  What did you have in mind?
+                </label>
+                <input
+                  id="sponsor-kindOther"
+                  value={values.kindOther}
+                  onChange={(e) => set("kindOther", e.target.value)}
+                  autoFocus
+                  placeholder="An event, a giveaway, a series of shorts…"
+                  aria-invalid={Boolean(errors.kindOther)}
+                  className={field}
+                />
+                {errors.kindOther && (
+                  <p className="mt-2 text-xs text-brick">{errors.kindOther}</p>
+                )}
+              </div>
+            )}
+          </fieldset>
+
+          {/* --- Social presence --- */}
+          <div className="mt-14 flex items-baseline gap-4">
+            <span className="timecode text-xs text-brick-deep">04</span>
             <h2 className="font-display text-2xl">Where you are online</h2>
           </div>
 
@@ -295,7 +357,7 @@ export function SponsorForm() {
 
           {/* --- Remarks --- */}
           <div className="mt-14 flex items-baseline gap-4">
-            <span className="timecode text-xs text-brick-deep">04</span>
+            <span className="timecode text-xs text-brick-deep">05</span>
             <h2 className="font-display text-2xl">Anything to add</h2>
           </div>
 

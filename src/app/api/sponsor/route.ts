@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
-import { sponsorEnquirySchema, sponsorName } from "@/lib/sponsor";
+import { sponsorEnquirySchema, sponsorName, kindLabel } from "@/lib/sponsor";
 import { sendNotification } from "@/lib/notify";
 
 /**
@@ -82,6 +82,10 @@ export async function POST(request: Request) {
         company: data.company,
         email: data.email,
         phone: data.phone,
+        kind: data.kind,
+        // Only meaningful alongside OTHER; storing it otherwise would leave a
+        // stale string behind if someone types then changes their mind.
+        kindOther: data.kind === "OTHER" ? data.kindOther : undefined,
         social: data.social,
         remarks: data.remarks,
       },
@@ -100,6 +104,7 @@ export async function POST(request: Request) {
         { label: "Company", value: data.company ?? "" },
         { label: "Email", value: data.email },
         { label: "Phone", value: data.phone ?? "" },
+        { label: "Wants", value: kindLabel(data.kind, data.kindOther) },
         { label: "Online", value: data.social ?? "" },
         { label: "Remarks", value: data.remarks ?? "" },
       ].filter((l) => l.value),

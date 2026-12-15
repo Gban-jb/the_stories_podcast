@@ -13,6 +13,28 @@ const optionalText = (max: number) =>
     .optional()
     .transform((v) => (v ? v : undefined));
 
+/**
+ * What they want to sponsor. "Not sure yet" is deliberately one of the
+ * choices: the field is required, and without that option a required field
+ * would turn away the enquiry that just wants to open a conversation.
+ */
+export const sponsorshipKinds = [
+  { value: "EPISODE", label: "A single episode" },
+  { value: "SERIES", label: "A run of episodes" },
+  { value: "MENTION", label: "A product mention" },
+  { value: "UNDECIDED", label: "Not sure yet" },
+  { value: "OTHER", label: "Something else" },
+] as const;
+
+export function kindLabel(
+  kind: string | null | undefined,
+  other?: string | null,
+): string {
+  if (!kind) return "";
+  if (kind === "OTHER" && other) return other;
+  return sponsorshipKinds.find((k) => k.value === kind)?.label ?? kind;
+}
+
 export const sponsorEnquirySchema = z
   .object({
     firstName: optionalText(80),
@@ -44,8 +66,17 @@ export const sponsorEnquirySchema = z
       .optional()
       .transform((v) => (v ? v : undefined)),
 
+    kind: z.enum(["EPISODE", "SERIES", "MENTION", "UNDECIDED", "OTHER"], {
+      message: "Pick what you have in mind — 'Not sure yet' is a fine answer.",
+    }),
+    kindOther: optionalText(140),
+
     social: optionalText(600),
     remarks: optionalText(2000),
+  })
+  .refine((v) => v.kind !== "OTHER" || Boolean(v.kindOther), {
+    message: "Tell us what you have in mind.",
+    path: ["kindOther"],
   })
   .refine((v) => Boolean(v.company || (v.firstName && v.lastName)), {
     // A sponsor is sometimes a person and sometimes a brand. Rather than

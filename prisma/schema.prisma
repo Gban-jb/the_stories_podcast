@@ -203,6 +203,14 @@ model MentorshipRequest {
   @@index([email])
 }
 
+enum SponsorshipKind {
+  EPISODE
+  SERIES
+  MENTION
+  UNDECIDED
+  OTHER
+}
+
 enum SponsorStatus {
   NEW
   REVIEWING
@@ -233,6 +241,13 @@ model SponsorEnquiry {
   /// shape the sender uses; parsing it into fields would lose more than it
   /// gains at this volume.
   social String?
+
+  /// What they want to sponsor. Optional in the column so the enquiries
+  /// taken before this field existed stay valid; the form requires a choice,
+  /// and "UNDECIDED" is one of them so it never blocks anyone.
+  kind      SponsorshipKind?
+  /// What they typed when `kind` is OTHER.
+  kindOther String?
 
   /// Anything they want to add. Optional on purpose — a short enquiry that
   /// gets a reply beats a long form that gets abandoned.
